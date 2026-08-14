@@ -118,6 +118,7 @@ What exists but is partially specified — vague scope ("where appropriate"), mi
 Do the artefacts agree with each other? Verify that:
 - Every requirement referenced in a scenario exists in the requirements document.
 - Every field mentioned in a scenario exists in the data dictionary.
+- Every field in the data dictionary has an explicit nullability statement (nullable or not, and if nullable, what absence means) — a field with no stated nullability is a gap, not an oversight to defer to the Coding Agent's judgement.
 - Every ADR is reflected in the requirements.
 - Every acceptance criterion maps to ≥1 scenario.
 - No orphans.

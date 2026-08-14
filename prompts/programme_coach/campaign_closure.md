@@ -50,6 +50,8 @@ ls programme/adrs/padr_NNN_*.md
 
 If any PADR is missing a standalone file, commission the PADR production before proceeding.
 
+**PADR accuracy gate.** Before ratifying a PADR from a bundle or implementation plan, verify the ratified choices against what was actually delivered in the build repo, not just against the planning document. A PADR that describes an intended approach rather than the delivered one is a latent defect — it will mislead every downstream campaign that reads it as settled fact. If the delivered implementation diverges from the plan the PADR was drafted against, correct the PADR (by dated erratum, or by issuing a superseding PADR) before closing the campaign.
+
 ---
 
 ## Step 3 — Merge the campaign branch
