@@ -67,8 +67,10 @@ review_trigger: string       # one sentence: condition under which to revisit
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
-# PADR-001: Canonical Invoice Schema Is Platform-Agnostic
+# PADR-001: Canonical Calendar-Event Schema Is Provider-Agnostic
 
 **Date:** 2026-05-14
 **Status:** Accepted
@@ -79,28 +81,28 @@ review_trigger: string       # one sentence: condition under which to revisit
 
 ## Context
 
-The Local Loop: Insight Membership Programme will ingest invoice data from multiple accounting platforms over time (Xero initially; QuickBooks and others in future Module Builds). Each platform has its own data format, field names, and conventions. If the internal data schema is tightly coupled to Xero's format, adding a QuickBooks connector in a future Module Build will require schema changes that could break existing data and downstream modules.
+The Tasks Programme will sync task due-dates with external calendars from multiple providers over time (Google Calendar initially; Outlook and iCloud in future Module Builds). Each provider has its own data format, field names, and conventions. If the internal event schema is tightly coupled to Google Calendar's format, adding an Outlook connector in a future Module Build will require schema changes that could break existing data and downstream modules.
 
-The team agreed during the Programme bootstrapping sessions (April 2026) that the schema must be designed to accept any new data source without breaking changes. Yani confirmed this is achievable, and the design principle has been accepted by the full team.
+The team agreed during the Programme bootstrapping sessions (April 2026) that the schema must be designed to accept any new provider without breaking changes. Priya confirmed this is achievable, and the design principle has been accepted by the full team.
 
 ## Decision
 
-The internal invoice schema (the canonical schema) must use no field names, enumerated values, or structural conventions that are specific to any single accounting platform. The Xero connector (built in MB-01) is responsible for translating Xero's format into the canonical schema at the boundary. Future connectors for QuickBooks or other platforms must perform the same translation; they must not alter the canonical schema to accommodate platform-specific data.
+The internal calendar-event schema (the canonical schema) must use no field names, enumerated values, or structural conventions that are specific to any single calendar provider. The Google Calendar connector (built in MB-005) is responsible for translating Google's format into the canonical schema at the boundary. Future connectors for Outlook, iCloud, or other providers must perform the same translation; they must not alter the canonical schema to accommodate provider-specific data.
 
 ## Rationale
 
-A platform-agnostic canonical schema ensures that MB-02 (Obligation Graph Construction), MB-03 (Member Insights Front End), and MB-04 (Clearing Engine) are insulated from changes to the Xero connector or the addition of new connectors. The cost of this decision is a translation layer in each connector; the benefit is that downstream Module Builds do not need to change when new data sources are added. The team explicitly accepted this tradeoff during the April 28th session.
+A provider-agnostic canonical schema ensures that future calendar-related Module Builds are insulated from changes to the Google Calendar connector or the addition of new connectors. The cost of this decision is a translation layer in each connector; the benefit is that downstream Module Builds do not need to change when new providers are added. The team explicitly accepted this tradeoff during the April 28th session.
 
 ## Consequences
 
-1. MB-01 (Data Pipeline) must implement a translation layer between Xero's API response format and the canonical schema. This is a Must Have constraint on MB-01.
-2. The canonical schema (defined in MB-01's data dictionary) becomes a Programme-level interface contract (IC-01) and must not be modified by downstream Module Builds without a new Programme ADR.
-3. Any future connector Module Build must implement its own translation layer; it may not add Xero-specific fields to the canonical schema.
+1. MB-005 (Calendar Integration) must implement a translation layer between Google Calendar's API response format and the canonical schema. This is a Must Have constraint on MB-005.
+2. The canonical schema (defined in MB-005's data dictionary) becomes a Programme-level interface contract (IC-03) and must not be modified by downstream Module Builds without a new Programme ADR.
+3. Any future connector Module Build must implement its own translation layer; it may not add Google-Calendar-specific fields to the canonical schema.
 4. The Module Build Coach for any Module Build is bound by this ADR and may not override it.
 
 ## Review Trigger
 
-Revisit if the canonical schema cannot accommodate a new data source without a breaking change — at which point a schema versioning or migration strategy must be decided at Programme level.
+Revisit if the canonical schema cannot accommodate a new provider without a breaking change — at which point a schema versioning or migration strategy must be decided at Programme level.
 ```
 
 ## Notes for the maintaining agent

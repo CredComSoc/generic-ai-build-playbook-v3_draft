@@ -54,8 +54,10 @@ items:
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
-# Module Build Parking Lot — Insight Membership Data Pipeline
+# Module Build Parking Lot — User Registration and Account Management
 
 **Last updated:** 2026-05-17
 
@@ -65,9 +67,9 @@ items:
 
 | ID | Date Raised | Description | MoSCoW | Proposed Action | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| MPL-001 | 2026-05-15 | Xero has changed its pricing: the free developer tier (25 connections) no longer exists; a paid startup plan is now required. This needs investigation before the production build begins. The staging environment is unaffected for this Module Build. | S | Escalate to programme parking lot — the pricing investigation affects the production deployment decision, which is outside this Module Build's scope. | open |
-| MPL-002 | 2026-05-16 | The disconnect edge case: when a user disconnects a Xero organisation, should already-ingested invoices be retained or deleted? This question arose during RB-001 and was parked pending human team decision. | M | Resolve in Session 4 (warm phase) — requires a decision from Dil and Tom; the answer affects the normalisation scenarios in RB-003. | open |
-| MPL-003 | 2026-05-17 | The Coding Agent asked during the pre-handoff Q&A whether the canonical schema should version-stamp records with the Xero API version at time of ingestion. This was not in the requirements. The team may want to consider this for the graph construction Module Build. | C | Escalate to programme parking lot — relevant to MB-02 design, not to this Module Build. | open |
+| MPL-001 | 2026-05-15 | Resend's free tier has a low daily send limit, which is fine for staging but will need investigation before the production build begins. The staging environment is unaffected for this Module Build. | S | Escalate to programme parking lot — the send-limit investigation affects the production deployment decision, which is outside this Module Build's scope. | open |
+| MPL-002 | 2026-05-16 | The session-invalidation edge case: when a user resets their password, should sessions on other devices be invalidated or left active? This question arose during RB-001 and was parked pending human team decision. | M | Resolve in Session 4 (warm phase) — requires a decision from Maria and Sam; the answer affects the password-reset scenarios in RB-003. | open |
+| MPL-003 | 2026-05-17 | The Coding Agent asked during the pre-handoff Q&A whether password-reset requests should be rate-limited per email address. This was not in the requirements. The team may want to consider this for a later abuse-prevention Module Build. | C | Escalate to programme parking lot — relevant to MB-002 design, not to this Module Build. | open |
 
 ---
 
@@ -75,7 +77,7 @@ items:
 
 | ID | Date Raised | Description | Status | Resolution |
 | :--- | :--- | :--- | :--- | :--- |
-| MPL-004 | 2026-05-14 | Could the canonical schema also accept CSV invoice exports, not just Xero API data? Arose during Working Brief sign-off discussion. | rejected | Out of scope per Scope Document W-01 (no non-Xero connectors in this Module Build). Noted for the programme parking lot if the team wants to revisit later. |
+| MPL-004 | 2026-05-14 | Could registration also accept sign-in via Google OAuth, not just email/password? Arose during Working Brief sign-off discussion. | rejected | Out of scope per Scope Document W-01 (no third-party OAuth providers in this Module Build). Noted for the programme parking lot if the team wants to revisit later. |
 ```
 
 ## Notes for the maintaining agent
