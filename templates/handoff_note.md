@@ -1,0 +1,126 @@
+# Handoff Note
+
+## Purpose
+
+The Handoff Note is the human-curated bridge between the warm phase and the cold phase of the warm-cold rhythm. It is produced at the end of a warm-phase conversation and tells the Module Build Coach what was decided, what was parked, and what is needed next. It is intentionally short: three to five concrete items per section is the target. The Module Build Coach reads the handoff note as its first action in the cold phase. A well-written handoff note is the primary mechanism preventing the Module Build Coach from drifting — it anchors the cold phase to the decisions the human team actually made. It is distinct from the Three-Document Handoff Package, which is the set of artefacts given to the Coding Agent.
+
+## When to create / When to update
+
+**Create:** Once per warm-phase session, at the session's close. Authored by the operator or Module Build Coach based on what was discussed. File in `log/handoff_YYYY-MM-DD_session-N.md` in the Module Build repo.
+
+**Update:** Not updated after creation. Each session gets its own handoff note. If a decision made in a prior session is revisited, the new session's handoff note records the update with a reference to the prior note.
+
+## Schema
+
+```yaml
+date: ISO-8601                   # date of the session
+session_name: string             # e.g. "Session 3 — Requirements: Canonical Schema"
+t_shirt_size: XS | S | M | L | XL  # estimated session duration
+status: Complete | Incomplete    # Complete = handoff note is ready for cold phase
+
+decided:
+  - text: string                 # numbered; concrete decision; one to two sentences each
+
+parked:
+  - item: string                 # what was parked
+    reasoning: string            # why it was parked; what would trigger revisiting
+
+implications:
+  - text: string                 # what the decisions unlock, imply, or block
+
+next_session:
+  name: string                   # name of the next session
+  description: string            # what it will produce; one to two sentences
+```
+
+## Template body
+
+```markdown
+# Handoff Note — {{Session Name}}
+
+**Date:** {{date}}
+**Session:** {{Session N — Description}}
+**T-shirt size:** {{XS | S | M | L}} ({{estimated duration}})
+**Status:** Complete
+
+---
+
+## What Was Decided
+
+1. **{{Decision title}}:** {{Concrete statement of the decision. One to two sentences. Specific enough that the Module Build Coach knows exactly what was agreed.}}
+
+2. **{{Decision title}}:** {{Concrete statement.}}
+
+3. **{{Decision title}}:** {{Concrete statement.}}
+
+---
+
+## What Was Parked
+
+- **{{Parked item title}}:** {{What was parked and why. State explicitly what would trigger it being revisited — a future session, a human team decision, or a specific event.}}
+
+---
+
+## Implications Surfaced
+
+- {{What these decisions unblock. What they imply for the next session. What new constraints or considerations they introduce. If a decision has a parking lot or requirements implication, name it here.}}
+
+---
+
+## Next Session
+
+{{Next session name and description — what it will produce, what its T-shirt size is, and what must be ready before it begins.}}
+```
+
+## Example
+
+```markdown
+# Handoff Note — Session 4: Open Questions Resolution
+
+**Date:** 2026-05-17
+**Session:** Session 4 — Open Questions: Disconnect Behaviour and Schema Sign-Off
+**T-shirt size:** S (20–30 min)
+**Status:** Complete
+
+---
+
+## What Was Decided
+
+1. **Disconnect behaviour confirmed:** When a Xero organisation is disconnected by a user, already-ingested invoices for that organisation are retained in the canonical schema. The `xero_connections` record is marked with `status: disconnected`; invoice records are not deleted. This is a deliberate choice: the obligation graph depends on historical invoice data, and deleting it on disconnect would break continuity. The normalisation scenario for disconnect behaviour must express this as a positive assertion.
+
+2. **Disconnect behaviour is a Must Have:** Tom confirmed that the retain-on-disconnect behaviour is not optional — it is required for the graph to function correctly. The Requirements Coaching Agent must add a scenario to `normalisation.feature` covering this case before RB-003 can be closed.
+
+3. **ADR-003 canonical schema field set approved:** The seven-field canonical schema (invoice_id, organisation_id, creditor_entity_id, debtor_entity_id, total_amount_pence, invoice_date, status) was reviewed and approved by Dil and Tom. The field set is frozen for this Module Build; any extension requires a new Programme ADR.
+
+---
+
+## What Was Parked
+
+- **Xero API version stamping:** The question of whether to version-stamp canonical schema records with the Xero API version at time of ingestion was raised again (originally MPL-003). Parked at Programme level (PPL-002). Will be revisited during MB-02 (Obligation Graph Construction) scoping. No action in this Module Build.
+
+---
+
+## Implications Surfaced
+
+- Decision 1 (retain-on-disconnect) unblocks RB-003 close. The Requirements Coaching Agent must add one scenario and update ADR-003 with the retain-on-disconnect consequence. Once done, RB-003 can be marked Closed.
+- Decision 3 (canonical schema field set frozen) confirms that the Requirements Map cross-group integrity check can proceed — all three requirements groups are now consistent with the finalised schema.
+- The retain-on-disconnect behaviour implies that `organisation_id` in the invoice record must be a permanent identifier, not reused after disconnection. The Requirements Coaching Agent must confirm this is reflected in the data dictionary.
+
+---
+
+## Next Session
+
+Session 5 as originally planned: **Requirements close and Three-Document Handoff Package production.** Complete the RB-003 scenario for retain-on-disconnect, run the Requirements Map cross-group integrity check, and begin producing the Three-Document Handoff Package. T-shirt size: M (40–60 min).
+```
+
+## Notes for the maintaining agent
+
+1. **"What Was Decided" entries are concrete, not aspirational.** "We agreed to think about the disconnect behaviour" is not a decision. "When a Xero organisation is disconnected, invoices are retained and the connection record is marked disconnected" is a decision. The Module Build Coach reads the handoff note as its primary input; vague entries produce vague cold-phase outputs.
+
+2. **"What Was Parked" entries always include a reasoning and a revisit trigger.** "Parked for later" is not sufficient. "Parked because the human team does not yet have enough information; revisit when Paul returns the auth research findings" is sufficient.
+
+3. **"Implications Surfaced" is the Module Build Coach's cue.** This section tells the Coach what to do in the cold phase. It should name the specific artefacts that need updating, the parking lot entries that need creating, and the sessions that are now unblocked.
+
+4. **"Next Session" names the session explicitly.** The Module Build Coach uses this to set the session charter for the next warm phase. "TBD" is not an acceptable next session. If the next step is genuinely unclear, that uncertainty is itself the implication to surface.
+
+5. **One handoff note per session.** Do not combine two sessions into one note. If a session is short and produces few decisions, the note is short. The four-section structure is always present, even if some sections have only one entry.
