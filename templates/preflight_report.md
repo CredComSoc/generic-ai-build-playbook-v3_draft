@@ -62,7 +62,7 @@ items:
   tool_integrations:
     state: configured | not-applicable | failed
     items:
-      - name: string             # e.g. "Xero OAuth sandbox", "Railway CLI"
+      - name: string             # e.g. "Resend sandbox", "Railway CLI"
         status: configured | not-yet-tried | failed
         detail: string
 
@@ -139,7 +139,7 @@ working_brief_status_set_to: complete | pending  # MUST be 'complete' if local i
 
 | Tool | Status | Detail |
 | :--- | :--- | :--- |
-| {{e.g. Xero OAuth sandbox}} | {{configured \| not-yet-tried \| failed}} | {{What was confirmed}} |
+| {{e.g. Resend sandbox}} | {{configured \| not-yet-tried \| failed}} | {{What was confirmed}} |
 | {{e.g. Railway CLI}} | {{configured}} | {{What was confirmed}} |
 
 ---

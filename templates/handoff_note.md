@@ -117,9 +117,9 @@ Session 5 as originally planned: **Requirements close and Three-Document Handoff
 
 ## Notes for the maintaining agent
 
-1. **"What Was Decided" entries are concrete, not aspirational.** "We agreed to think about the disconnect behaviour" is not a decision. "When a Xero organisation is disconnected, invoices are retained and the connection record is marked disconnected" is a decision. The Module Build Coach reads the handoff note as its primary input; vague entries produce vague cold-phase outputs.
+1. **"What Was Decided" entries are concrete, not aspirational.** "We agreed to think about session invalidation" is not a decision. "When a user resets their password, all sessions are invalidated everywhere" is a decision. The Module Build Coach reads the handoff note as its primary input; vague entries produce vague cold-phase outputs.
 
-2. **"What Was Parked" entries always include a reasoning and a revisit trigger.** "Parked for later" is not sufficient. "Parked because the human team does not yet have enough information; revisit when Paul returns the auth research findings" is sufficient.
+2. **"What Was Parked" entries always include a reasoning and a revisit trigger.** "Parked for later" is not sufficient. "Parked because the human team does not yet have enough information; revisit when Priya returns the rate-limiting research findings" is sufficient.
 
 3. **"Implications Surfaced" is the Module Build Coach's cue.** This section tells the Coach what to do in the cold phase. It should name the specific artefacts that need updating, the parking lot entries that need creating, and the sessions that are now unblocked.
 

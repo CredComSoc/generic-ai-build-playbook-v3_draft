@@ -73,7 +73,7 @@ files_to_upload:
 | Role | Party |
 | :--- | :--- |
 | **Responsible** | Requirements Coaching Agent |
-| **Accountable** | {{Human approvers, e.g. Dil, Tom}} |
+| **Accountable** | {{Human approvers, e.g. Maria, Sam}} |
 | **Consulted** | {{Module Build Coach; any other agents or persons}} |
 | **Informed** | {{Persons to be kept informed}} |
 

@@ -13,7 +13,7 @@ The Hats Analysis is the Stage 3 output of Programme bootstrapping. The Programm
 ## Schema
 
 ```yaml
-title: string                    # e.g. "Six Thinking Hats: Local Loop Insight Membership Programme"
+title: string                    # e.g. "Six Thinking Hats: Tasks Programme"
 question_under_consideration: string  # the framed question the Hats analysis addresses
 hats_used: six | four-subset     # six = all hats; four-subset = operator's discretion
 participants: [string]           # who participated in the deliberation

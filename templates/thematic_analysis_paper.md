@@ -13,8 +13,8 @@ The Thematic Analysis Paper is the Stage 2 output of Programme bootstrapping. Th
 ## Schema
 
 ```yaml
-title: string                    # e.g. "Local Loop Insight Membership: Combined Thematic Summary"
-subtitle: string                 # e.g. "Bootstrapping sessions of 27 and 28 April 2026 — Tom, Dil, Paul, Yani"
+title: string                    # e.g. "Tasks Programme: Combined Thematic Summary"
+subtitle: string                 # e.g. "Bootstrapping sessions of 27 and 28 April 2026 — Sam, Maria, Priya"
 input_sources:
   - path: string                 # path to capture document or transcript
     description: string          # one sentence: what it covers

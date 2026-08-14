@@ -81,7 +81,7 @@ Modify `src/routes/auth.ts` to wire the `/auth/login` and `/auth/session` endpoi
 
 ## Notes for the maintaining agent
 
-1. **Ticket IDs must be referenced in commit subject lines.** Every commit that implements a ticket must include the ticket ID in the subject line: `feat(IMDP-02): Implement Xero OAuth connect flow`. This is the traceability mechanism that allows the Module Build Coach to monitor progress from the commit log.
+1. **Ticket IDs must be referenced in commit subject lines.** Every commit that implements a ticket must include the ticket ID in the subject line: `feat(TASKS-02): Implement session login flow`. This is the traceability mechanism that allows the Module Build Coach to monitor progress from the commit log.
 
 2. **The decomposition commit is reviewed before implementation begins.** The Coding Agent commits all tickets before writing feature code. The Module Build Coach reviews the decomposition with the human team for completeness, sequencing, and alignment with the traceability matrix. Implementation does not begin until the review is complete.
 
