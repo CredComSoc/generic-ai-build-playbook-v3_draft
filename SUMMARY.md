@@ -5,6 +5,7 @@
 * [Quickstart](QUICKSTART.md)
 * [Operator Runbook](OPERATOR_RUNBOOK.md)
 * [Glossary](GLOSSARY.md)
+* [Repository and Campaign Conventions](CONVENTIONS.md)
 
 ## The Playbook
 * [Overview](playbook/00_overview.md)
@@ -36,6 +37,7 @@
   * [Programme Initiation](prompts/programme_coach/programme_initiation.md)
   * [Programme Bootstrapping](prompts/programme_coach/programme_bootstrapping.md)
   * [Module Build Authorisation](prompts/programme_coach/module_build_authorisation.md)
+  * [Campaign Closure](prompts/programme_coach/campaign_closure.md)
   * [Escalation Review](prompts/programme_coach/escalation_review.md)
   * [Programme Retrospective](prompts/programme_coach/programme_retrospective.md)
   * [Retrospective Intake](prompts/programme_coach/retrospective_intake.md)
@@ -68,6 +70,9 @@
   * [Hats Analysis](templates/hats_analysis.md)
   * [Retrospective Intake Report](templates/retrospective_intake_report.md)
   * [Playbook Backlog](templates/playbook_backlog.md)
+  * [Campaign Initiation Brief](templates/campaign_initiation_brief_template.md)
+  * [Programme Coach Assessment Prompt](templates/programme_coach_assessment_prompt.md)
+  * [Programme Coach Integration Review Prompt](templates/programme_coach_integration_review_prompt.md)
 
 ## Worked Example — Tasks App Walkthrough
 * [Overview](examples/tasks_app_walkthrough/README.md)

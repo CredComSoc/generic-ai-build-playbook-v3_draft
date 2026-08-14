@@ -6,6 +6,48 @@ For the contribution flow, see `meta/how_to_contribute.md`. For the evolution me
 
 ---
 
+## v3 — 14 August 2026
+
+v3 merges back what the Local Loop Insight Membership Phase 1 Programme (`CredComSoc/localloop-insight-membership-phase1`, forked from generic-v2) developed independently during Phase 1 and never promoted upstream, reconciles drift that had opened in the other direction (generic-v2 advances Phase 1 never pulled in), fixes a baseline-contamination defect in generic-v2 itself, and folds in the Cedar Module Build's retrospective-intake backlog (`INTAKE-001`, FW-001 through FW-014) and the process-refinement parking lot (PRF-001 through PRF-007) that had been sitting un-promoted since Phase 1.
+
+### New: the Campaign model
+
+Phase 1 built a substantial methodology layer — campaign naming (superseding sequential `MB-XXX` numbering, while explicitly preserving it for historical artefacts), a `specs/{campaign}/` directory structure, a branch-lifecycle table, a five-point clean-state declaration gate before authorising a new campaign, and a full campaign-closure protocol — entirely in a Programme-repo-local `CONVENTIONS.md` that was never reflected in `GLOSSARY.md`, even in its repo of origin.
+
+- New root `CONVENTIONS.md` (directory structure, naming, branch lifecycle, clean-state gate, process gates) — distinct from `playbook/CONVENTIONS.md`, which governs normative language rather than repository mechanics.
+- New `prompts/programme_coach/campaign_closure.md` — the seven-step protocol for closing a campaign and resetting to clean state.
+- New `GLOSSARY.md` entries: campaign, Campaign ADR, clean-state declaration, Programme State Summary, subcampaign, plus a terminology note on the Module Build entry reconciling "Module Build" (the method) with "campaign" (its naming/branch convention).
+- Updated `prompts/module_build_coach/onboarding.md` (new Step 1: verify/create the working branch before any other action), `prompts/programme_coach/module_build_authorisation.md` (precondition 9 + clean-state declaration section), `prompts/module_build_coach/requirements_orchestration.md` (branch reminder; `specs/{campaign}/` paths replacing the flat `/planning/`), `prompts/coding_agent/rules_template.md` (`specs/{campaign}/` as the supreme contract path; `{campaign}/build` branch convention), `templates/preflight_report.md` (working-branch schema field).
+
+### New: the mature source-access-discipline pattern
+
+Phase 1's `coach_instantiation_prompt.md` had regressed relative to generic-v2 (missing the repository-link-block rules) — but the underlying discipline hadn't been lost, it had evolved into a richer pattern living in different files that don't correspond 1:1 to any generic template, so a straight file-diff couldn't see it.
+
+- New `templates/campaign_initiation_brief_template.md` (moved from Phase 1's `playbook/templates/` location to the standard `templates/` directory, and genericized away from the Local Loop `MB-01`..`MB-09` traceability frame into an optional "legacy module frame" the template can be used with or without) — a full "Required source-access discipline" section distinguishing the Working Repo from Build Repo(s) per source.
+- New `templates/programme_coach_assessment_prompt.md` and `templates/programme_coach_integration_review_prompt.md` — two Programme Coach gate-review prompt templates using an inline `[REPO - branch]` tag on every individual file reference, for prompts that cite many files across repos/branches.
+- `templates/coach_instantiation_prompt.md` and `playbook/09_git_and_doctrail.md` Section 10 now both point to the richer pattern for campaigns spanning more than one repository, while remaining correct as-is for short single-repository handoffs.
+
+### Fixed: baseline contamination in generic-v2's own worked examples
+
+19 template files in generic-v2 (not just Phase 1's copies) had real Local Loop Insight Membership Phase 1 project data baked into their "## Example" sections past the schema/template-body section — real names, a real repo (`mcsadmin/insight-membership-data-pipeline`), real Xero/invoice-ingestion domain specifics — rather than the fictional Tasks/Maria/Sam/Priya worked example already used consistently in `examples/tasks_app_walkthrough/`. Every affected template (`working_brief.md`, `preflight_report.md`, `module_dependency_graph.md`, `adr.md`, `requirements_brief.md`, `bootstrap_conversation_capture.md`, `daily_state.md`, `handoff_note.md`, `hats_analysis.md`, `module_build_parking_lot.md`, `programme_adr.md`, `programme_foundation_pack.md`, `programme_parking_lot.md`, `requirements_map.md`, `retrospective_intake_report.md`, `rolling_plan.md`, `scope_document.md`, `thematic_analysis_paper.md`, `ticket.md`) now uses the Tasks Programme worked example. This was a pre-existing defect in generic-v2, not something Phase 1 introduced — worth knowing before treating any "generic" repo snapshot as a clean clone base without checking.
+
+### Folded in from Cedar's `INTAKE-001` (FW-001 through FW-014) and the process-refinement parking lot (PRF-001 through PRF-007)
+
+Most items were already satisfied by existing v2 mechanisms once checked against current chapter numbering (FW-001/anti-conflation, FW-006/NFR-first, FW-007/role separation, FW-008/cross-group integrity, FW-011/pre-handoff Q&A all map to protections already in `playbook/04_boundaries.md`, `playbook/06_requirements_method.md`, and `playbook/07_handoff_package.md`). Concretely actioned this cycle:
+
+- **PRF-003** (agent-neutral coding-agent language) — confirmed already satisfied; generic templates have always used `{{tool}}`-style placeholders, never a hardcoded vendor.
+- **PRF-004 / PRF-005 / FW-004 / FW-014** (seed pack coverage) — not yet built into this cycle; the underlying gap (a Requirements Coaching Agent has no formal obligation to account for which seed-pack items it addressed) remains open and is carried forward as a `playbook_backlog.md` candidate for the next cycle, since it touches `templates/requirements_brief.md` and `prompts/requirements_coach/system.md` more deeply than this cycle's scope allowed.
+- **FW-009** (dictionary nullability review) — added as an explicit check to the Completeness and Integrity step in `prompts/module_build_coach/requirements_orchestration.md`.
+- **PRF-006 / PRF-007** (no-duplicate-PADR-numbers check; PADR accuracy gate) — folded into the new `CONVENTIONS.md` §6.2 and `prompts/programme_coach/campaign_closure.md`'s PADR standalone-file-gate step respectively.
+- **PRF-001 / PRF-002** — substantially superseded by the new source-access-discipline pattern above; no separate wrapper template needed.
+- Remaining FW items (FW-002, FW-003, FW-005, FW-010, FW-012, FW-013) are either already covered by existing onboarding/UAT mechanisms or reference template files that no longer exist in this structure (`templates/handoff_brief.md`, `templates/task_checklist.md`) — left as open backlog rather than built out speculatively.
+
+### Reconciled: drift in the other direction
+
+Where generic-v2 had continued to receive independent improvements Phase 1 never pulled in (the repository-link-block and no-local-sandbox-path rules in `coach_instantiation_prompt.md`; the `decision_kind` field and mandatory-repository-topology-ADR rule in `templates/programme_adr.md`), this cycle kept generic-v2's versions rather than regressing to Phase 1's older copies.
+
+---
+
 ## v2 — 13 May 2026
 
 The v2 refactor restructures the source repo (the "v6" framework) into a cleaner, more usable form, grounded in Addy Osmani's principles for writing AI agent specs and in the methodology embedded in the source repo. v2 is locked-in for execution as `REFACTOR_PLAN.md` (v2).
