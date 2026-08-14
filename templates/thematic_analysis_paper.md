@@ -87,10 +87,12 @@ The body of the Thematic Analysis Paper follows the structure of the operational
 
 ## Example
 
-```markdown
-# Local Loop Insight Membership: Combined Thematic Summary
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
 
-### Bootstrapping sessions of 27 and 28 April 2026 — Tom, Dil, Paul, Yani
+```markdown
+# Tasks Programme: Combined Thematic Summary
+
+### Bootstrapping sessions of 27 and 28 April 2026 — Sam, Maria, Priya
 
 ---
 
@@ -98,7 +100,7 @@ The body of the Thematic Analysis Paper follows the structure of the operational
 
 *This synthesis is material for your discussion. It is not a proposal. The Programme is yours to define.*
 
-These two sessions mark a significant shift in the Programme's character. The earlier conversations were exploratory and de-risking in nature; these sessions are transitional. The team has resolved or substantially narrowed the majority of the open architectural questions, and the dominant mood is readiness to begin building. The primary remaining gate is the completion of the module decomposition and the resolution of two open questions: the auth strategy and the Xero pricing situation. Tom has explicitly asked the team to commit to a start-build date by the end of Session 2.
+These two sessions mark a significant shift in the Programme's character. The earlier conversations were exploratory and de-risking in nature; these sessions are transitional. The team has resolved or substantially narrowed the majority of the open architectural questions, and the dominant mood is readiness to begin building. The primary remaining gate is the completion of the module decomposition and the resolution of two open questions: the auth strategy and the calendar-provider sequencing. Sam has explicitly asked the team to commit to a start-build date by the end of Session 2.
 
 This analysis was produced by the Programme Coach from the session transcripts and capture documents. It synthesises themes across both sessions and names claims and tensions that deserve deliberate attention before Stage 3. If the analysis mischaracterises a decision or overstates a tension, say so — that reaction is the point.
 
@@ -112,50 +114,50 @@ The most significant outcome of Session 1 is that the team worked systematically
 
 | Decision | Outcome |
 |---|---|
-| Hosting platform | Railway — confirmed, decision closed |
-| Primary database | PostgreSQL — confirmed, decision closed |
-| Repository structure | Monorepo for backend services; separate repo for frontend |
-| Testing framework | Vitest as primary; Playwright deferred until UI work begins |
+| Hosting platform | Vercel — confirmed, decision closed |
+| Primary database | PostgreSQL via Neon — confirmed, decision closed |
+| Repository structure | One repo per Module Build; shared Programme Working Repo for cross-cutting state |
+| Testing framework | Vitest as primary; Playwright for the login/registration e2e flow |
 | Coding patterns | Deferred to the Coding Agent — agreed not to pre-specify |
 | Data schema | Emerges from requirements coaching; ADR-style constraints are the pre-specification artefact |
 
 **Still open:**
 
-The auth build-vs-borrow decision remains unresolved. Dil raised a constraint that changes the nature of the question: the auth solution should be designed to work across the whole MCS ecosystem, not optimised for a single Module Build.
+The auth build-vs-borrow decision remains unresolved. Maria raised a constraint that changes the nature of the question: the session-handling solution should be designed to work across every future client (web, and eventually mobile), not optimised for the first Module Build alone.
 
-> *"Do you build an auth system that's going to work across one's ecosystem, or do you build it project by project? ... that argues slightly against asking for the agent's advice at build time, because it's going to be skewed towards, well, I've got to build this, and the best auth for this is X. Whereas the actual requirement for the auth might be, well, we've got plans for building this sort of a thing, and that sort of thing."* — Dil
+> *"Do we build session handling that's going to work across every client we ever ship, or do we build it module by module? ... that argues slightly against asking the agent for its opinion at build time, because it'll be skewed towards, well, I've got to build this one screen, and the best answer for that is X. Whereas the actual requirement might be, well, we've got a mobile app planned, and that changes the shape of the answer."* — Maria
 
 ---
 
-## Theme 2: The Two-Service Architecture
+## Theme 2: The Modular Architecture
 
-Dil articulated a clean architectural framing that the team accepted: the system consists of two fundamentally different services. The first is a headless data pipeline — a backend service that ingests invoice data, enriches it, and builds the graph. The second is a member-facing front end that queries the graph and presents insights.
+Maria articulated a clean architectural framing that the team accepted: the product is a sequence of bounded modules, each independently buildable and testable, rather than one monolithic build. Account management comes first because nothing else can be exposed to a real user without it; task management, weekly review, and calendar integration follow as separate, sequenced Module Builds.
 
-> *"I'm seeing this very strongly as almost like two services. There's the 'build the graph from ingested data' service, which is almost headless. It's just... it exists to suck in the invoice data... And then there's the front end that asks questions of the graph."* — Dil
+> *"I keep thinking of it as: get the account layer rock solid and boring, and then everything else is just features that sit on top of a user who's already logged in."* — Maria
 
-This framing has a practical implication for the build sequence: the data pipeline can be built and validated without knowing what the front end will look like. If the front end later imposes new performance requirements, the pipeline can be rebuilt rapidly by updating the NFRs and re-running the requirements coaching process, without changing the functional requirements.
+This framing has a practical implication for the build sequence: account management can be built and validated without knowing exactly what task management will look like. If a later module imposes new session requirements, account management can be revisited by updating the NFRs and re-running the requirements coaching process, without rewriting the functional requirements.
 
-> *"With the process that we've got at the moment, you can just revisit the requirements coach, change the NFRs, not change any of the requirements, get a brand new coding agent, and build the new version of the backend in a day."* — Dil
+> *"With the process we've got, you can just revisit the requirements coach, change the NFRs, not touch the functional requirements, and get a fresh build of just that one module in a day."* — Maria
 
 ---
 
 ## Theme 3: The Requirements as the Durable Asset
 
-A theme that ran through both sessions is the team's growing confidence in the requirements-first methodology as a fundamentally different relationship with software. The key insight, articulated most clearly by Dil and Paul, is that the requirements document is the durable asset, not the codebase.
+A theme that ran through both sessions is the team's growing confidence in the requirements-first methodology as a fundamentally different relationship with software. The key insight, articulated most clearly by Maria and Priya, is that the requirements document is the durable asset, not the codebase.
 
-> *"There, is our asset. And it doesn't degrade over time, it doesn't have bitrot, it doesn't have dependencies... the dependencies it has are product market fit dependencies and things like that, where you actually change them for reason, not force majeure."* — Dil
+> *"That's our asset. It doesn't degrade over time, it doesn't have bitrot, it doesn't have dependencies... the dependencies it has are product decisions, things you change on purpose, not because a library broke."* — Maria
 
-Paul added the corollary: any change made to the codebase that is not reflected back in the requirements is a debt that will be paid when the codebase is next rebuilt. The team accepted this as the maintenance model.
+Priya added the corollary: any change made to the codebase that is not reflected back in the requirements is a debt that will be paid when the codebase is next rebuilt. The team accepted this as the maintenance model.
 
 ---
 
-## Theme 4: External API Dependencies as an Ongoing Operational Risk
+## Theme 4: External Dependency Drift as an Ongoing Operational Risk
 
-Yani's live demonstration of a working Xero OAuth connector — built in three or four prompts using Codex — had a secondary implication that the team had not previously addressed formally. Xero has changed its API, permissions model, connection limits, and pricing since the previous build. AI coding agents cannot be expected to track these changes.
+Priya's live demonstration of a working Auth.js integration — built in a short prototype — had a secondary implication that the team had not previously addressed formally. Auth.js has changed its API and session semantics across recent major versions. AI coding agents cannot be expected to track these changes reliably.
 
-> *"If we try to use some documentation that was created from Promis, and if we want to implement it today, it won't work, because Xero has a lot of new functionality that has been implemented since the past year, and a lot of the AIs might not understand the documentation."* — Yani
+> *"If we lean on documentation from a version or two back, it just won't match what's actually shipped — Auth.js has moved fast, and the agents don't always know that."* — Priya
 
-The team agreed that dependency monitoring must be systematic and treated as a cost of sales, not an ad hoc overhead.
+The team agreed that dependency monitoring must be systematic and treated as a planned cost, not an ad hoc overhead.
 
 ---
 
@@ -163,12 +165,12 @@ The team agreed that dependency monitoring must be systematic and treated as a c
 
 | # | Action | Owner | Notes |
 |---|---|---|---|
-| 1 | Complete programme coach and requirements coach upgrade | Tom and Dil | Critical path; must complete before requirements sessions begin |
-| 2 | Finalise module decomposition | All four | Depends on working brief sign-off |
-| 3 | Research auth build-vs-borrow options (cross-ecosystem framing) | Paul | Present options before first Module Build with a user-facing login |
-| 4 | Investigate Xero financial services partner eligibility | Dil | Before production deployment decision |
-| 5 | Set up dependency monitoring process | Paul | Minimum: weekly AI-assisted check; dedicated alert mailbox |
-| 6 | Commit to start-build date | All four | Tom asked for this to be agreed by end of Session 2 |
+| 1 | Complete programme coach and requirements coach upgrade | Sam and Maria | Critical path; must complete before requirements sessions begin |
+| 2 | Finalise module decomposition | All three | Depends on working brief sign-off |
+| 3 | Research session-handling build-vs-borrow options (cross-client framing) | Maria | Present options before first Module Build with a user-facing login |
+| 4 | Estimate expected early user count for production deployment planning | Maria | Before production deployment decision |
+| 5 | Set up dependency monitoring process | Priya | Minimum: weekly AI-assisted check; dedicated alert mailbox |
+| 6 | Commit to start-build date | All three | Sam asked for this to be agreed by end of Session 2 |
 ```
 
 ## Notes for the maintaining agent

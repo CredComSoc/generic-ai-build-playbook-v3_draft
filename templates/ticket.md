@@ -47,34 +47,36 @@ acceptance_criteria: [string] # checkable list derived directly from Gherkin sce
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
-# IMDP-02: Implement Xero OAuth Connect Flow
+# TASKS-02: Implement Session Login Flow
 
 - **Status:** In Progress
-- **Depends On:** IMDP-01
-- **Requirements:** [ADR-001, xero-auth.feature:successful-connect-flow, xero-auth.feature:oauth-error-handling]
+- **Depends On:** TASKS-01
+- **Requirements:** [ADR-001, session-auth.feature:successful-login-flow, session-auth.feature:login-error-handling]
 
 ---
 
 ## Implementation Plan
 
-Create `src/auth/xeroAuth.ts` with the following exported functions:
-- `initiateXeroAuth(userId: string): string` — generates an OAuth state parameter, stores it in the `oauth_states` table, and returns the Xero authorisation URL
-- `handleXeroCallback(code: string, state: string, userId: string): Promise<void>` — validates the state, exchanges the code for tokens via the Xero token endpoint, encrypts the tokens, and persists them to the `xero_connections` table per ADR-001
-- `getValidAccessToken(organisationId: string): Promise<string>` — implements proactive refresh per ADR-001 (checks expiry within 5 minutes; refreshes if needed; returns current access token)
+Create `src/auth/session.ts` with the following exported functions:
+- `createSession(userId: string, deviceLabel: string): Promise<string>` — creates a session record via Auth.js's database session strategy, stores it in the `sessions` table, and returns the session token
+- `validateCredentials(email: string, password: string): Promise<string | null>` — checks the submitted credentials against the `users` table and returns the `user_id` on success, or `null` on failure
+- `getValidSession(sessionToken: string): Promise<Session>` — implements proactive refresh per ADR-001 (checks expiry within 5 minutes; refreshes if needed; returns the current session)
 
-Create `src/__tests__/xeroAuth.test.ts` covering all three functions with Vitest unit tests using Xero API mocks.
+Create `src/__tests__/session.test.ts` covering all three functions with Vitest unit tests using an in-memory test database.
 
-Modify `src/routes/auth.ts` to wire the `/auth/xero` and `/auth/xero/callback` endpoints to the above functions.
+Modify `src/routes/auth.ts` to wire the `/auth/login` and `/auth/session` endpoints to the above functions.
 
 ## Acceptance Criteria
 
-- Calling `initiateXeroAuth` returns a valid Xero authorisation URL and creates a record in `oauth_states` with the generated state value
-- Calling `handleXeroCallback` with a valid code and matching state creates a record in `xero_connections` with encrypted tokens and a future `token_expiry`
-- Calling `handleXeroCallback` with an invalid or expired state throws an `OAuthStateError` and does not create a connection record
-- Calling `getValidAccessToken` when the token expires within 5 minutes calls the Xero refresh endpoint and updates `xero_connections` before returning
-- Calling `getValidAccessToken` when Xero returns a refresh error marks the connection as `disconnected` and throws a `TokenRefreshError`
-- All functions are covered by Vitest unit tests; line coverage for `xeroAuth.ts` is 100%
+- Calling `validateCredentials` with correct credentials returns the matching `user_id`; with incorrect credentials returns `null` without revealing which field was wrong
+- Calling `createSession` after successful validation creates a record in `sessions` with a `device_label` and a future `expires_at`
+- Calling `createSession` a second time for the same user on a different device creates a second, independent session record
+- Calling `getValidSession` when the session expires within 5 minutes rotates the session and updates `sessions` before returning
+- Calling `getValidSession` with an unknown or already-expired token throws a `SessionInvalidError`
+- All functions are covered by Vitest unit tests; line coverage for `session.ts` is 100%
 ```
 
 ## Notes for the maintaining agent
