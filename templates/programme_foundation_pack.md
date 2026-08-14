@@ -142,8 +142,10 @@ The Programme VSM Instantiation describes how the five VSM systems are instantia
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
-# Programme Foundation Pack — Local Loop: Insight Membership
+# Programme Foundation Pack — Tasks Programme
 
 **Created:** 2026-05-02
 **Last updated:** 2026-05-02
@@ -161,10 +163,10 @@ The Programme VSM Instantiation describes how the five VSM systems are instantia
 
 **Path:** `programme/foundation_pack/working_brief.md`
 **Status:** signed-off
-**Signed off by:** Dil, Tom
+**Signed off by:** Maria, Sam
 **Signed off at:** 2026-05-02
 
-The Programme Working Brief establishes: the long-term direction (a reliable graph of local obligations enabling clearing and analytical queries); the agent roster (Programme Coach, Module Build Coach, Requirements Coaching Agent, Coding Agent); confirmed cross-Programme technical decisions (TypeScript, Railway, PostgreSQL, Vitest); and RACI for Programme-level decisions (Dil and Tom as approvers).
+The Programme Working Brief establishes: the long-term direction (a personal task tracker a founder reaches for first thing in the morning and last thing at night); the agent roster (Programme Coach, Module Build Coach, Requirements Coaching Agent, Coding Agent); confirmed cross-Programme technical decisions (TypeScript, Vercel, PostgreSQL, Vitest); and RACI for Programme-level decisions (Maria and Sam as approvers).
 
 ---
 
@@ -172,10 +174,10 @@ The Programme Working Brief establishes: the long-term direction (a reliable gra
 
 **Path:** `programme/foundation_pack/scope_document.md`
 **Status:** signed-off
-**Signed off by:** Dil, Tom
+**Signed off by:** Maria, Sam
 **Signed off at:** 2026-05-02
 
-The Programme Scope Document defines: Must Have Module Builds (Xero data pipeline, obligation graph construction, member insights front end); Should Have (clearing engine, dependency monitoring process); Could Have (QuickBooks connector, geographic enrichment); Won't Have in Phase 1 (external data sources beyond Xero, clearing execution, payment processing).
+The Programme Scope Document defines: Must Have Module Builds (account management, task CRUD, weekly review); Should Have (light project structure, dependency monitoring process); Could Have (calendar integration, team/collaboration features); Won't Have in Phase 1 (multi-tenant/team accounts, offline sync, native mobile apps).
 
 ---
 
@@ -183,10 +185,10 @@ The Programme Scope Document defines: Must Have Module Builds (Xero data pipelin
 
 **Path:** `programme/foundation_pack/domain_glossary.md`
 **Status:** signed-off
-**Signed off by:** Dil, Tom
+**Signed off by:** Maria, Sam
 **Signed off at:** 2026-05-02
 
-Key terms: Entity (a business or individual in the invoice dataset; "Business" is forbidden), Organisation (a Xero account connected by a user), Canonical schema (the internal invoice format, platform-agnostic), Obligation (an invoice representing a financial claim from one entity to another), Clearing (multilateral offset of obligations).
+Key terms: Task (a single trackable unit of work owned by one user; "Item" is forbidden), Session (an authenticated device connection; distinct from Account), Canonical schema (the internal calendar-event format, provider-agnostic), Project (a lightweight grouping of tasks; not a full project-management construct), Weekly Review (the guided reflection flow over a user's open and completed tasks).
 
 ---
 
@@ -194,10 +196,10 @@ Key terms: Entity (a business or individual in the invoice dataset; "Business" i
 
 **Path:** `programme/foundation_pack/module_decomposition.md`
 **Status:** signed-off
-**Signed off by:** Dil, Tom
+**Signed off by:** Maria, Sam
 **Signed off at:** 2026-05-02
 
-Four planned Module Builds: MB-01 (Xero data pipeline — ingestion and normalisation), MB-02 (obligation graph construction — depends on MB-01), MB-03 (member insights front end — depends on MB-02), MB-04 (clearing engine — depends on MB-02). Sequential sequencing for MB-01 and MB-02; MB-03 and MB-04 can run in parallel after MB-02.
+Five planned Module Builds: MB-001 (account management — registration and sessions), MB-002 (task CRUD — depends on MB-001), MB-003 (weekly review — depends on MB-002), MB-004 (light project structure — depends on MB-002), MB-005 (calendar integration — depends on MB-002 and MB-003). Sequential sequencing for MB-001 and MB-002; MB-003, MB-004, and MB-005 can run in parallel after MB-002.
 
 ---
 
@@ -205,7 +207,7 @@ Four planned Module Builds: MB-01 (Xero data pipeline — ingestion and normalis
 
 **Path:** `programme/foundation_pack/vsm_instantiation.md`
 **Status:** signed-off
-**Signed off by:** Dil, Tom
+**Signed off by:** Maria, Sam
 **Signed off at:** 2026-05-02
 
 S1 (operations): each Module Build Coach; S2 (coordination): warm-cold rhythm, handoff notes, session charters; S3 (resource management): daily state documents, MoSCoW boundary enforcement; S3* (audit): course-correction signals, capture signals, parking lot escalation; S4 (environmental intelligence): rolling plan, dependency graph, retrospective intake; S5 (identity and policy): Programme Foundation Pack, programme ADRs, Foundation Pack sign-off gate.
@@ -216,10 +218,10 @@ S1 (operations): each Module Build Coach; S2 (coordination): warm-cold rhythm, h
 
 | Signatory | Role | Date |
 | :--- | :--- | :--- |
-| Dil | Founder | 2026-05-02 |
-| Tom | Programme operator | 2026-05-02 |
+| Maria | Founder | 2026-05-02 |
+| Sam | Programme operator | 2026-05-02 |
 
-**Notes:** Sign-off covers all five components. Auth strategy (PPL item) is noted as open; it must be resolved via a Programme ADR before MB-03 is authorised.
+**Notes:** Sign-off covers all five components. Calendar-provider sequencing (PPL item) is noted as open; it must be resolved via a Programme ADR before MB-005 is authorised.
 ```
 
 ## Notes for the maintaining agent

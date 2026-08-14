@@ -57,11 +57,13 @@ items:
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
-# Programme Parking Lot — Local Loop: Insight Membership
+# Programme Parking Lot — Tasks Programme
 
 **Last updated:** 2026-05-22
-**Last reviewed:** MB-01 close, 2026-05-22
+**Last reviewed:** MB-001 close, 2026-05-22
 
 ---
 
@@ -69,9 +71,9 @@ items:
 
 | ID | Date Raised | Source | Description | MoSCoW | Proposed Action | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| PPL-001 | 2026-05-15 | MB-01 (MPL-001) | Xero's pricing has changed: the free developer tier (25 connections) no longer exists; a paid startup plan is required. This affects the production deployment decision and potentially the product's commercial model. Dil flagged the possibility of applying for Xero financial services partner status, which may offer more favourable terms. | M | Programme Coach to surface for Dil's decision before MB-02 is scoped. Dil to investigate Xero partner eligibility. Outcome may affect the production deployment scope of MB-02. | open |
-| PPL-002 | 2026-05-16 | MB-01 (MPL-003) | The canonical schema may benefit from version-stamping records with the Xero API version at time of ingestion. This was not in MB-01 scope; it is relevant to MB-02 (Obligation Graph Construction). | C | Review during MB-02 scoping session. If the graph construction module requires API-version provenance, add it to MB-02's Scope Document. Otherwise park indefinitely. | open |
-| PPL-003 | 2026-05-22 | MB-01 close retro | Auth strategy: the team agreed in the Foundation Pack sessions that auth should work across the whole MCS ecosystem rather than being optimised for a single Module Build. The MB-01 retro surfaced the need to make a concrete decision before any Module Build introduces a user-facing login flow. | M | Programme Coach to commission a programme ADR (PADR-002) on the auth strategy before MB-03 (Member Insights Front End) is scoped. Paul to research options. | open |
+| PPL-001 | 2026-05-15 | MB-001 (MPL-001) | Resend's free tier send limit is fine for staging but may not cover production volume. This affects the production deployment decision and potentially the product's commercial model. Maria flagged the possibility of a paid Resend plan. | M | Programme Coach to surface for Maria's decision before MB-002 is scoped. Maria to estimate expected production email volume. Outcome may affect the production deployment scope of MB-002. | open |
+| PPL-002 | 2026-05-16 | MB-001 (MPL-003) | Password-reset requests may benefit from rate limiting per email address. This was not in MB-001 scope; it is relevant to MB-002 (Task CRUD), where the broader abuse-prevention posture is decided. | C | Review during MB-002 scoping session. If the task-CRUD module requires broader rate-limiting infrastructure, add it to MB-002's Scope Document. Otherwise park indefinitely. | open |
+| PPL-003 | 2026-05-22 | MB-001 close retro | Calendar-provider strategy: the team agreed in the Foundation Pack sessions that the sync schema should work across multiple providers rather than being optimised for Google Calendar alone. The MB-001 retro surfaced the need to make a concrete decision before any Module Build introduces calendar sync. | M | Programme Coach to commission a programme ADR (PADR-002) on the provider-agnostic sync schema before MB-005 (Calendar Integration) is scoped. Maria to research options. | open |
 
 ---
 
@@ -79,7 +81,7 @@ items:
 
 | ID | Date Raised | Source | Description | Status | Resolved By | Resolution |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| PPL-004 | 2026-05-17 | MB-01 (MPL-003) | Could the canonical schema also accept CSV invoice exports? Arose during MB-01 Working Brief sign-off. | rejected | Programme Coach | Confirmed out of scope for the Programme's current phase. The Programme's MoSCoW W-01 explicitly excludes non-API data sources. If the team's direction changes, re-raise via the Foundation Pack re-bootstrapping process. |
+| PPL-004 | 2026-05-17 | MB-001 (MPL-004) | Could registration also accept sign-in via Google OAuth? Arose during MB-001 Working Brief sign-off. | rejected | Programme Coach | Confirmed out of scope for the Programme's current phase. The Programme's MoSCoW W-01 explicitly excludes third-party OAuth providers. If the team's direction changes, re-raise via the Foundation Pack re-bootstrapping process. |
 ```
 
 ## Notes for the maintaining agent
