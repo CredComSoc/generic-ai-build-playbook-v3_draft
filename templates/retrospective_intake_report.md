@@ -207,7 +207,7 @@ The LLM Test Data Generator retrospective (April 2026) covered a single Module B
 ## Sign-Off
 
 **Retro signed off as consumed:** Yes
-**Operator confirmation:** Tom, 2026-05-03
+**Operator confirmation:** Sam, 2026-05-03
 **Consumed note added to source retro:** Yes — note added to `_INPUTS/RetrospectiveReport_LLMTestDataGenerator.md` header: "Consumed by INTAKE-001, 2026-05-03."
 ```
 

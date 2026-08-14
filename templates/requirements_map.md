@@ -106,8 +106,10 @@ Cross-group integrity check: {{Complete / Incomplete}}
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
-# Requirements Map — Insight Membership Data Pipeline
+# Requirements Map — User Registration and Account Management
 
 **Produced:** 2026-05-18
 **Produced by:** Requirements Coaching Agent
@@ -120,14 +122,14 @@ Cross-group integrity check: {{Complete / Incomplete}}
 
 | Req ID | Description | Scenarios | ADRs | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| M-01 | OAuth 2.0 connection to Xero: connect, disconnect, and reconnect flows | `xero-auth.feature:successful-connect-flow`, `xero-auth.feature:disconnect-flow`, `xero-auth.feature:reconnect-after-disconnect` | ADR-001 | covered |
-| M-02 | Multi-organisation support: one user may connect multiple Xero organisations | `xero-auth.feature:connect-second-organisation`, `xero-auth.feature:switch-between-organisations` | ADR-001 | covered |
-| M-03 | Webhook receiver: accept and verify Xero webhook payloads | `webhook.feature:valid-webhook-received`, `webhook.feature:invalid-signature-rejected` | ADR-002 | covered |
-| M-04 | Invoice retrieval: fetch invoice details for the organisation indicated by the webhook event | `invoice-retrieval.feature:retrieve-invoices-on-webhook`, `invoice-retrieval.feature:handle-xero-api-error` | ADR-002 | covered |
-| M-05 | Normalisation: map Xero invoice fields to the canonical internal schema | `normalisation.feature:xero-invoice-maps-to-canonical-schema`, `normalisation.feature:missing-optional-fields-handled` | ADR-003 | covered |
-| M-06 | Persistence: save normalised invoices to PostgreSQL without duplicates | `normalisation.feature:invoice-persisted-to-postgres`, `normalisation.feature:duplicate-invoice-not-created` | ADR-003 | covered |
-| M-07 | Canonical schema is platform-agnostic: no Xero-specific field names in persisted schema | `normalisation.feature:canonical-schema-has-no-xero-fields` | PADR-001, ADR-003 | covered |
-| M-08 | Vitest test suite; line coverage greater than 80% | `— (NFR; verified by coverage report)` | — | covered |
+| M-01 | Session authentication: login, logout, and session-refresh flows | `session-auth.feature:successful-login-flow`, `session-auth.feature:logout-flow`, `session-auth.feature:session-refresh-before-expiry` | ADR-001 | covered |
+| M-02 | Multi-device support: one user may have multiple active sessions | `session-auth.feature:login-on-second-device`, `session-auth.feature:log-out-everywhere` | ADR-001 | covered |
+| M-03 | Registration: accept and verify new account signups | `registration.feature:valid-registration-accepted`, `registration.feature:invalid-email-rejected` | ADR-002 | covered |
+| M-04 | Email verification: send and confirm a verification link for the account indicated by registration | `registration.feature:verification-email-sent`, `registration.feature:handle-resend-api-error` | ADR-002 | covered |
+| M-05 | Password reset: request and confirm a reset token, invalidating sessions | `password_reset.feature:reset-token-issued`, `password_reset.feature:reused-reset-token-rejected` | ADR-003 | covered |
+| M-06 | Persistence: save session and account records to PostgreSQL without duplicates | `session-auth.feature:session-persisted-to-postgres`, `registration.feature:duplicate-account-not-created` | ADR-003 | covered |
+| M-07 | Session schema is provider-agnostic: no third-party-OAuth-specific field names in persisted schema | `session-auth.feature:canonical-schema-has-no-oauth-fields` | PADR-001, ADR-003 | covered |
+| M-08 | Vitest and Playwright test suite; line coverage greater than 80% | `— (NFR; verified by coverage report)` | — | covered |
 
 ---
 
@@ -135,8 +137,8 @@ Cross-group integrity check: {{Complete / Incomplete}}
 
 | Req ID | Description | Scenarios | ADRs | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| S-01 | Structured logging for all significant pipeline events | `logging.feature:connection-event-logged`, `logging.feature:webhook-receipt-logged` | — | covered |
-| S-02 | Idempotent ingestion: re-processing same webhook event produces no duplicate records | `normalisation.feature:duplicate-invoice-not-created` | — | covered |
+| S-01 | Structured logging for all significant auth events | `logging.feature:login-event-logged`, `logging.feature:reset-request-logged` | — | covered |
+| S-02 | Idempotent registration: re-submitting the same signup produces no duplicate records | `registration.feature:duplicate-account-not-created` | — | covered |
 
 ---
 
@@ -156,7 +158,7 @@ Cross-group integrity check: {{Complete / Incomplete}}
 
 Cross-group integrity check: Complete
 
-All artefacts are consistent across the three requirements groups (RB-001, RB-002, RB-003). The `organisation_id` field referenced in `xero-auth.feature` matches the definition in the data dictionary. ADR-001 is cited by the OAuth scenarios in RB-001 and by the token refresh scenario in RB-002. PADR-001 (programme-level canonical schema decision) is cited in the normalisation scenarios, confirming the Module Build is bound by the Programme ADR. No cross-group conflicts or orphans were identified.
+All artefacts are consistent across the three requirements groups (RB-001, RB-002, RB-003). The `user_id` field referenced in `session-auth.feature` matches the definition in the data dictionary. ADR-001 is cited by the session scenarios in RB-001 and by the registration scenario in RB-002. PADR-001 (programme-level provider-agnostic schema decision) is cited in the session scenarios, confirming the Module Build is bound by the Programme ADR. No cross-group conflicts or orphans were identified.
 ```
 
 ## Notes for the maintaining agent
