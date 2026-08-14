@@ -189,11 +189,13 @@ working_brief_status_set_to: complete | pending  # MUST be 'complete' if local i
 
 ## Example
 
-```markdown
-# Preflight Report — Insight Membership Data Pipeline
+*This example continues the Tasks Programme worked example used in `templates/working_brief.md` and `examples/tasks_app_walkthrough/`, for consistency with the rest of this repository.*
 
-**Date:** 2026-05-14
-**Prepared by:** Tom (Programme operator)
+```markdown
+# Preflight Report — User Registration and Account Management
+
+**Date:** 2026-05-11
+**Prepared by:** Sam (Programme operator)
 **Preflight Status:** complete
 
 ---
@@ -203,23 +205,23 @@ working_brief_status_set_to: complete | pending  # MUST be 'complete' if local i
 ### Repository Access
 
 **State:** verified
-**Detail:** Repository `mcsadmin/insight-membership-data-pipeline` created on GitHub. Tom has owner access. Cursor (Coding Agent) access confirmed via a test commit to a `preflight-check` branch, subsequently deleted. SSH key configured.
+**Detail:** Repository `maria-tasks/tasks-mb-001-user-registration` created on GitHub. Sam has owner access. Cursor Pro (Coding Agent) access confirmed via a test commit to a `preflight-check` branch, subsequently deleted. SSH key configured.
 
 ---
 
 ### Build Repository
 
 **State:** created
-**Path:** `mcsadmin/insight-membership-data-pipeline`
+**Path:** `maria-tasks/tasks-mb-001-user-registration`
 **Creation Route:** human-created
-**Detail:** Repository created 2026-05-14. Initial commit: README.md with Module Build name and Working Brief reference. Main branch set as default. No branch protection rules applied at this stage (low team size).
+**Detail:** Repository created 2026-05-11. Initial commit: README.md with Module Build name and Working Brief reference. Main branch set as default. No branch protection rules applied at this stage (low team size).
 
 ---
 
 ### Hosting Configuration
 
 **State:** configured
-**Detail:** Railway staging project created: `insight-membership-staging`. Environment variables provisioned: `DATABASE_URL` (pointing to Railway PostgreSQL instance), `XERO_CLIENT_ID`, `XERO_CLIENT_SECRET`, `XERO_TOKEN_ENCRYPTION_KEY`. All set as Railway environment variables, not committed to repo. Deployment pipeline connected to `main` branch; auto-deploy on push confirmed.
+**Detail:** Vercel staging project created: `tasks-mb-001-staging`. Environment variables provisioned: `DATABASE_URL` (pointing to a Neon PostgreSQL staging branch), `AUTH_SECRET`, `RESEND_API_KEY`. All set as Vercel environment variables, not committed to repo. Deployment pipeline connected to `main`; auto-deploy on push confirmed, gated behind the `mb-001-registration` LaunchDarkly flag.
 
 ---
 
@@ -229,29 +231,29 @@ working_brief_status_set_to: complete | pending  # MUST be 'complete' if local i
 
 | Tool | Status | Detail |
 | :--- | :--- | :--- |
-| Xero OAuth sandbox | configured | Xero developer account active. Sandbox organisation created. OAuth callback URL set to Railway staging URL. Test connect flow confirmed in the sandbox. |
-| Railway CLI | configured | `railway link` to staging project confirmed. `railway run` works from local machine. |
+| Resend (email) | configured | Sandbox API key provisioned. Test verification email delivered to a test inbox. |
+| LaunchDarkly | configured | `mb-001-registration` flag created, defaulted off in production, on in staging. |
 
 ---
 
 ### Database Provisioning
 
 **State:** configured
-**Detail:** PostgreSQL provisioned by Railway as an add-on to the staging project. Connection string available as `DATABASE_URL` environment variable. No migrations applied yet (schema will be created by the Coding Agent during the build). Connection from local machine confirmed via `psql`.
+**Detail:** PostgreSQL provisioned on Neon (staging branch). Connection string available as `DATABASE_URL` via Prisma. No migrations applied yet (schema will be created by the Coding Agent during the build). Connection from local machine confirmed via `npx prisma db pull`.
 
 ---
 
 ### DNS Setup
 
 **State:** not-applicable
-**Detail:** Staging environment uses Railway-provided URL (`insight-membership-staging.up.railway.app`). No custom DNS required for this Module Build.
+**Detail:** Staging environment uses the Vercel-provided preview URL. Production DNS (`tasks.app`) is a Programme-level concern, not this Module Build's.
 
 ---
 
 ### Test Framework
 
 **State:** configured
-**Detail:** Vitest scaffolded in the repo. `package.json` includes `vitest` as a dev dependency. A sample test (`src/__tests__/sample.test.ts`) passes with `npm run test`. Coverage reporting configured with `@vitest/coverage-v8`; `npm run coverage` produces a coverage report. Playwright not yet installed — deferred until a UI Module Build requires it.
+**Detail:** Vitest scaffolded in the repo. `package.json` includes `vitest` as a dev dependency. A sample test (`src/__tests__/sample.test.ts`) passes with `npm run test`. Playwright installed for the e2e login/registration flow; `npx playwright test` runs a smoke scenario successfully.
 
 ---
 
@@ -259,7 +261,7 @@ working_brief_status_set_to: complete | pending  # MUST be 'complete' if local i
 
 | Issue | Resolution |
 | :--- | :--- |
-| Xero OAuth callback URL rejected initial configuration | Updated callback URL in Xero developer portal from `http://localhost:3000` to Railway staging URL. Confirmed working. |
+| Resend sandbox key initially rejected by the verification-email template | Regenerated the API key and confirmed the sender domain in the Resend dashboard. Confirmed working. |
 
 ---
 

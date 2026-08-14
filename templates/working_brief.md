@@ -161,11 +161,13 @@ The following constraints govern this Module Build:
 
 ## Example
 
-```markdown
-# Insight Membership Data Pipeline — Working Brief
+*This example uses the Tasks Programme worked example (see `examples/tasks_app_walkthrough/`) for consistency with the rest of this repository. A fuller version of this artefact, with the full RACI and source-material detail, is at `examples/tasks_app_walkthrough/artefacts/working_brief.md`.*
 
-**Version:** 1.0
-**Date:** 14 May 2026
+```markdown
+# User Registration and Account Management — Working Brief
+
+**Version:** 1.2
+**Date:** 11 May 2026
 **Status:** Approved
 
 ---
@@ -174,24 +176,24 @@ The following constraints govern this Module Build:
 
 *This section is mandatory. It prevents the Module Build Coach from conflating the immediate Module Build with the wider Programme Direction/Vision (a known failure mode).*
 
-**The current unit of work is the Insight Membership Data Pipeline Module Build.** It is a scoped, self-contained exercise with its own deployment target and success criteria. It is not the full Local Loop programme.
+**The current unit of work is the User Registration and Account Management Module Build.** It is a scoped, self-contained exercise with its own deployment target and success criteria. It is not the full Tasks application.
 
 | Attribute | Current Unit of Work (this Module Build) | Full Programme Vision |
 | :--- | :--- | :--- |
-| **Scope** | Build a headless backend service that ingests Xero invoice data via OAuth, normalises it to a canonical schema, and persists it to PostgreSQL | A robust, accurate, and reliable graph of local obligations on a real-time basis, leveraged to provide useful insights and actionable analysis |
-| **Deployment target** | Railway (staging environment) | Production Local Loop platform |
-| **Success criteria** | A deployable TypeScript service that ingests authenticated Xero data, passes all Gherkin scenarios, and persists normalised invoices to PostgreSQL with a test coverage report showing >80% line coverage | Full real-time local obligation graph with clearing and analytical query capabilities |
-| **Duration** | 5 days (one build sprint) | Long-term programme |
+| **Scope** | Build the user registration, login, and password reset behaviours for Tasks | A personal task tracker that small-team founders can use to manage their day, with weekly review, light project structure, and calendar integration |
+| **Deployment target** | Staging, behind a feature flag; not yet exposed to end users | Production at `tasks.app` |
+| **Success criteria** | A user can register, verify their email, log in, log out, and reset their password. All happy-path Gherkin scenarios pass. | A founder uses Tasks daily for their own work without falling back to a notes app |
+| **Duration** | Six working days | Six months of Module Builds |
 
-**Module Build Repository:** `mcsadmin/insight-membership-data-pipeline`
+**Module Build Repository:** `maria-tasks/tasks-mb-001-user-registration`
 
 ---
 
 ## 2. Direction (The Programme Vision)
 
-The long-term Programme direction is a robust, accurate, and reliable graph of local obligations on a real-time basis, which can be leveraged to provide useful insights and actionable analysis for Local Loop members.
+The Tasks Programme exists to build a personal task tracker that respects the working rhythm of a small-team founder. The long-term Direction is a tool the founder reaches for first thing in the morning and last thing at night, instead of the notes app.
 
-This Module Build serves that direction by establishing the ingestion foundation: without a reliable, schema-agnostic Xero data pipeline, no subsequent module can build the obligation graph. The canonical schema produced here is the backbone all downstream modules depend on.
+This Module Build sits at the start of the Programme: without account management, no other Module Build can be exposed to a real user.
 
 ---
 
@@ -199,12 +201,12 @@ This Module Build serves that direction by establishing the ingestion foundation
 
 | Agent Role | Tool / Model | Responsibilities |
 | :--- | :--- | :--- |
-| **Programme Coach** | Claude Code (`prompts/programme_coach/system.md`) | Governs the playbook; authorises Module Builds; does not get involved in Module Build execution. |
-| **Module Build Coach** | Claude Code (`prompts/module_build_coach/system.md`) | Orchestrates requirements, maintains the rolling plan, enforces the working method, produces handoff briefs. **Never writes code or requirements artefacts.** |
-| **Requirements Coaching Agent** | Claude Code (`prompts/requirements_coach/system.md`) | Produces Gherkin feature files, ADRs, and data dictionary entries under the Integrity Mandate. |
-| **Coding Agent** | Cursor | Writes application code, test harnesses, and infrastructure configuration from the Three-Document Handoff Package. |
+| **Programme Coach** | Claude (separate session, programme repo) | Governs the playbook; authorises Module Builds; does not get involved in Module Build execution. |
+| **Module Build Coach** | Claude (this session) | Orchestrates requirements, maintains the rolling plan, enforces the working method, produces handoff briefs. **Never writes code or requirements artefacts.** |
+| **Requirements Coaching Agent** | Claude (separate session per requirements brief) | Produces Gherkin feature files, ADRs, and data dictionary entries under the Integrity Mandate. |
+| **Coding Agent** | Cursor Pro | Writes application code, test harnesses, and infrastructure configuration from the Three-Document Handoff Package. |
 
-**Coding Agent Characterisation:** Cursor is a desktop AI coding environment with direct Git integration. It can commit directly to the repository. Non-functional requirements (test coverage, error handling) should appear at the top of the handoff brief. The agent applies verbose commit bodies reliably when explicitly instructed; confirm commit discipline in the pre-handoff Q&A.
+**Coding Agent Characterisation:** Cursor Pro is a desktop AI coding environment with direct Git integration. It can commit directly to the repository. Non-functional requirements (test coverage, error handling) should appear at the top of the handoff brief. The agent applies verbose commit bodies reliably when explicitly instructed; confirm commit discipline in the pre-handoff Q&A.
 
 ---
 
@@ -213,20 +215,20 @@ This Module Build serves that direction by establishing the ingestion foundation
 | Category | Confirmed Choice | Notes |
 | :--- | :--- | :--- |
 | **Language** | TypeScript | — |
-| **Coding tool** | Cursor | Desktop AI coding environment with direct Git integration |
-| **Testing framework** | Vitest | To be scaffolded before feature code; unit and integration layers |
-| **Database** | PostgreSQL | Hosted on Railway |
-| **Deployment** | Railway (staging) | Production deployment out of scope for this Module Build |
-| **Version control** | GitHub (`mcsadmin/insight-membership-data-pipeline`) | Verbose commit bodies mandatory |
+| **Coding tool** | Cursor Pro | Desktop AI coding environment with direct Git integration |
+| **Testing framework** | Vitest + Playwright | To be scaffolded before feature code; unit, integration, and e2e layers |
+| **Database** | PostgreSQL | Hosted on Neon |
+| **Deployment** | Vercel (staging) | Production deployment out of scope for this Module Build |
+| **Version control** | GitHub (`maria-tasks/tasks-mb-001-user-registration`) | Verbose commit bodies mandatory |
 
 ---
 
 ## 5. Infrastructure State (Preflight)
 
 - **Preflight Status:** Complete
-- **Repository:** Created at `mcsadmin/insight-membership-data-pipeline`
-- **Deployment Environment:** Railway staging project created; environment variables provisioned
-- **Dummy Data / Test Data:** Xero sandbox account confirmed available for integration testing
+- **Repository:** Created at `maria-tasks/tasks-mb-001-user-registration`
+- **Deployment Environment:** Vercel staging project created; environment variables provisioned
+- **Dummy Data / Test Data:** Not applicable — registration flow uses freshly created test accounts
 
 ---
 
@@ -234,8 +236,8 @@ This Module Build serves that direction by establishing the ingestion foundation
 
 1. **MoSCoW is the policy boundary.** The Scope Document defines what is Must, Should, Could, and Won't. The Module Build Coach enforces this boundary.
 2. **The Integrity Mandate.** The requirements artefact set (Gherkin, ADRs, data dictionary) must be internally consistent at all times.
-3. **Schema must be platform-agnostic from the outset.** The Xero connector translates Xero's data format into the canonical internal schema; the schema must not contain Xero-specific fields. Adding a QuickBooks connector later must not require schema changes.
-4. **No secrets in code.** All Xero OAuth credentials and database connection strings must be environment variables.
+3. **No PII in logs.** Plaintext passwords, raw email addresses, and session tokens must not be written to logs.
+4. **Programme ADRs cannot be overridden at Module Build level.** Any conflict escalates to the Programme Coach.
 
 ---
 
@@ -243,16 +245,16 @@ This Module Build serves that direction by establishing the ingestion foundation
 
 | Role | Person(s) | Authority |
 | :--- | :--- | :--- |
-| **Approval** | Dil, Tom | Final sign-off on plan and deliverables |
-| **Advisory** | Paul, Yani | Consulted; no approval authority |
+| **Approval** | Maria (founder) | Final sign-off on plan and deliverables |
+| **Advisory** | Programme Coach | Consulted; no approval authority |
 
 ---
 
 ## Source Material
 
-- Verbal intake responses provided by the human team, 13 May 2026.
-- Thematic analysis paper: `programme/bootstrap/thematic_analysis.md`
-- Programme Foundation Pack: `programme/foundation_pack/index.md`
+- Programme Foundation Pack (Programme Working Repo, dated 8 May 2026)
+- Maria's intake conversation, 10 May 2026
+- Module Build authorisation note from the Programme Coach, 11 May 2026
 ```
 
 ## Notes for the maintaining agent

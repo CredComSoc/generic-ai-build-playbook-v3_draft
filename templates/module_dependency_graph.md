@@ -93,8 +93,10 @@ A Module Build with `depends_on` entries may not be authorised until every depen
 
 ## Example
 
+*This example continues the Tasks Programme worked example used in `templates/working_brief.md`, `templates/preflight_report.md`, and `examples/tasks_app_walkthrough/`, for consistency with the rest of this repository.*
+
 ```markdown
-# Module Dependency Graph — Local Loop: Insight Membership
+# Module Dependency Graph — Tasks Programme
 
 **Last updated:** 2026-05-14
 **Updated by:** Programme Coach
@@ -105,59 +107,69 @@ A Module Build with `depends_on` entries may not be authorised until every depen
 
 | ID | Name | Status | Depends On | Repo | Completed |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| MB-01 | Data Pipeline (Xero Ingestion) | in-progress | None | mcsadmin/insight-membership-data-pipeline | — |
-| MB-02 | Obligation Graph Construction | planned | MB-01 | TBD | — |
-| MB-03 | Member Insights Front End | planned | MB-02 | TBD | — |
-| MB-04 | Clearing Engine | planned | MB-02 | TBD | — |
+| MB-001 | User Registration and Account Management | in-progress | None | maria-tasks/tasks-mb-001-user-registration | — |
+| MB-002 | Task CRUD | planned | MB-001 | TBD | — |
+| MB-003 | Weekly Review | planned | MB-002 | TBD | — |
+| MB-004 | Light Project Structure | planned | MB-002 | TBD | — |
+| MB-005 | Calendar Integration | planned | MB-002, MB-003 | TBD | — |
 
 ---
 
 ## Module Detail
 
-### MB-01 — Data Pipeline (Xero Ingestion)
+### MB-001 — User Registration and Account Management
 
 **Status:** in-progress
-**Description:** Headless TypeScript service that authenticates with Xero, ingests invoice data via webhook, normalises it to a canonical internal schema, and persists it to PostgreSQL.
+**Description:** Registration, login, and password-reset behaviours, deployed behind a feature flag ahead of any user-facing module.
 **Depends on:** None
-**Repo:** mcsadmin/insight-membership-data-pipeline
-**Started:** 2026-05-14
+**Repo:** maria-tasks/tasks-mb-001-user-registration
+**Started:** 2026-05-11
 **Completed:** —
 **Retrospective:** —
 
 **Interface contracts produced:**
-- IC-01 — Canonical invoice schema in PostgreSQL (normalised, platform-agnostic; all downstream modules read from this schema)
+- IC-01 — Authenticated user session contract (Auth.js session shape); all downstream modules read the current user from this contract
 
 ---
 
-### MB-02 — Obligation Graph Construction
+### MB-002 — Task CRUD
 
 **Status:** planned
-**Description:** Service that reads the canonical invoice table and constructs an obligation graph (invoices as edges, entities as nodes) in PostgreSQL using recursive SQL.
-**Depends on:** MB-01 (canonical invoice schema must be in place)
+**Description:** Create, read, update, and delete behaviours for a user's tasks, built on the authenticated session from MB-001.
+**Depends on:** MB-001 (authenticated session contract must be in place)
 **Repo:** TBD
 **Started:** —
 **Completed:** —
 **Retrospective:** —
 
 **Interface contracts produced:**
-- IC-02 — Obligation graph tables in PostgreSQL (entity nodes, invoice edges, graph metadata)
+- IC-02 — Task data model in PostgreSQL (via Prisma); task ownership scoped to the authenticated user
 
 ---
 
-### MB-03 — Member Insights Front End
+### MB-003 — Weekly Review
 
 **Status:** planned
-**Description:** Member-facing web application that queries the obligation graph and presents payment timing insights and network visualisations.
-**Depends on:** MB-02 (obligation graph must be queryable)
+**Description:** A guided weekly review flow that surfaces a user's open and completed tasks for reflection and re-prioritisation.
+**Depends on:** MB-002 (task data model must be queryable)
 **Repo:** TBD
 
 ---
 
-### MB-04 — Clearing Engine
+### MB-004 — Light Project Structure
 
 **Status:** planned
-**Description:** Service that identifies clearing cycles in the obligation graph and proposes multilateral offsets.
-**Depends on:** MB-02 (obligation graph must be queryable)
+**Description:** Lightweight grouping of tasks into projects, without full project-management overhead.
+**Depends on:** MB-002 (task data model must be queryable)
+**Repo:** TBD
+
+---
+
+### MB-005 — Calendar Integration
+
+**Status:** planned
+**Description:** Two-way sync between a user's tasks and their external calendar.
+**Depends on:** MB-002 (task data model), MB-003 (weekly review cadence informs sync scheduling)
 **Repo:** TBD
 
 ---
@@ -166,8 +178,8 @@ A Module Build with `depends_on` entries may not be authorised until every depen
 
 | ID | Produced By | Consumed By | Description | Spec |
 | :--- | :--- | :--- | :--- | :--- |
-| IC-01 | MB-01 | MB-02 | Canonical invoice schema in PostgreSQL | programme/adrs/PADR-001.md |
-| IC-02 | MB-02 | MB-03, MB-04 | Obligation graph tables in PostgreSQL | TBD |
+| IC-01 | MB-001 | MB-002, MB-003, MB-004, MB-005 | Authenticated user session contract | specs/programme_ADR-001.md |
+| IC-02 | MB-002 | MB-003, MB-004, MB-005 | Task data model in PostgreSQL | TBD |
 
 ---
 
