@@ -156,8 +156,10 @@ Upload only committed repository artefacts, or provide repository links if the t
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
-# Requirements Brief: Xero OAuth Connection Behaviours
+# Requirements Brief: Session Authentication Behaviours
 
 **Brief reference:** RB-001
 **Date:** 2026-05-15
@@ -168,7 +170,7 @@ Upload only committed repository artefacts, or provide repository links if the t
 
 ## Abstract
 
-This brief commissions the requirements specification for the OAuth 2.0 connection behaviours of the Xero Ingestion service. It covers the connect, disconnect, and reconnect flows for a single Xero organisation, and the multi-organisation association model (one user, multiple Xero organisations). The handling of Xero webhook events is explicitly out of scope for this brief and is covered in RB-002. This brief should result in a set of Gherkin feature scenarios, at least one ADR covering the token storage approach, and data dictionary entries for the OAuth credential fields. All decisions referenced in this brief have been confirmed by Dil and Tom based on the Foundation Pack sessions of April 2026.
+This brief commissions the requirements specification for the authenticated-session behaviours of the User Registration and Account Management module. It covers the login, logout, and session-refresh flows for a single user account, and the "log out everywhere" multi-device model (one user, multiple active sessions). The handling of registration and password reset is explicitly out of scope for this brief and is covered in RB-002. This brief should result in a set of Gherkin feature scenarios, at least one ADR covering the session-storage approach, and data dictionary entries for the session fields. All decisions referenced in this brief have been confirmed by Maria and Sam based on the Foundation Pack sessions of April 2026.
 
 ---
 
@@ -177,26 +179,26 @@ This brief commissions the requirements specification for the OAuth 2.0 connecti
 | Role | Party |
 | :--- | :--- |
 | **Responsible** | Requirements Coaching Agent |
-| **Accountable** | Dil, Tom |
+| **Accountable** | Maria, Sam |
 | **Consulted** | Module Build Coach |
-| **Informed** | Paul, Yani |
+| **Informed** | Priya |
 
 ---
 
 ## Scope of This Group
 
-This brief covers the behaviours governing how the service authenticates with Xero and manages user-to-organisation associations, specifically:
+This brief covers the behaviours governing how the service authenticates a user and manages session state, specifically:
 
-- OAuth 2.0 authorisation code flow: redirect to Xero, receive callback, exchange code for tokens
-- Token storage and refresh: storing access tokens and refresh tokens; refreshing before expiry
-- Disconnect flow: revoking Xero access for a specific organisation
-- Multi-organisation model: one user account may be associated with multiple Xero organisations; each organisation has its own token set
-- Error handling for OAuth failures (invalid state, expired code, revoked access)
+- Login flow: credential submission, session creation, session cookie issuance
+- Session storage and refresh: storing sessions; refreshing before expiry
+- Logout flow: revoking a session for the current device, and "log out everywhere" for all devices
+- Multi-device model: one user account may have multiple active sessions; each device has its own session record
+- Error handling for authentication failures (invalid credentials, expired session, revoked session)
 
 **Explicitly out of scope for this brief:**
-- Xero webhook receipt and processing — covered in RB-002
-- Invoice retrieval and normalisation — covered in RB-003
-- User account creation or authentication within the service itself — covered in a future Module Build
+- Registration and email verification — covered in RB-002
+- Password reset — covered in RB-003
+- Authorization/role checks within the app itself — covered in a future Module Build
 
 ---
 
@@ -205,37 +207,37 @@ This brief covers the behaviours governing how the service authenticates with Xe
 ### Repository and Playbook Links
 
 - **Playbook links (Read Only):** `playbook/06_requirements_method.md`; `templates/requirements_brief.md`; `prompts/requirements_coach/system.md`
-- **Working Repo:** `mcsadmin/insight-membership-data-pipeline`
-- **Build Repo(s):** `mcsadmin/insight-membership-data-pipeline`
+- **Working Repo:** `maria-tasks/tasks-programme`
+- **Build Repo(s):** `maria-tasks/tasks-mb-001-user-registration`
 
 All context-specific documents below are committed repository artefacts. No local sandbox paths are used. Prefer links to playbook documents over restating playbook procedure.
 
 The following documents must be read before the requirements session begins:
 
-- `planning/01_working_brief.md` — Module Build scope and confirmed technical decisions; note that TypeScript and Railway are confirmed
-- `planning/02_domain_glossary.md` — authoritative definitions; note in particular: "Organisation" is defined as a Xero account connected by a user; "Entity" refers to invoice parties, not organisations
+- `planning/01_working_brief.md` — Module Build scope and confirmed technical decisions; note that TypeScript and Auth.js are confirmed
+- `planning/02_domain_glossary.md` — authoritative definitions; note in particular: "Session" is defined as one authenticated device connection; "Account" refers to the user record, not a session
 - `planning/03_scope_document.md` — the full MoSCoW scope; Must Have items M-01 and M-02 are the authoritative source for this brief
-- `log/session_1_foundation_pack_handoff.md` — records the team's agreement that multi-organisation support is a Must Have
+- `log/session_1_foundation_pack_handoff.md` — records the team's agreement that multi-device session support is a Must Have
 
-No ADRs exist yet. The requirements session will need to produce at least one ADR covering the token storage approach (see Question 2 below).
+No ADRs exist yet. The requirements session will need to produce at least one ADR covering the session-storage approach (see Question 2 below).
 
 ---
 
 ## Questions to Answer
 
-1. **Token storage location:** Where should OAuth tokens be stored — in the PostgreSQL database (alongside user records) or in a dedicated secrets store? The working brief confirms PostgreSQL is the only persistent storage in scope for this Module Build. Confirm that PostgreSQL is the correct token storage location, and specify the schema (which table, which fields).
+1. **Session storage location:** Where should sessions be stored — in the PostgreSQL database via Auth.js's database session strategy, or as stateless JWTs? The working brief confirms PostgreSQL is the only persistent storage in scope for this Module Build. Confirm that PostgreSQL is the correct session storage location, and specify the schema (which table, which fields).
 
-2. **Token refresh trigger:** Must Have M-01 requires that the service maintains a live connection to Xero. When should token refresh be attempted — proactively before expiry (e.g., if less than 5 minutes remain), or reactively on a 401 response? This decision must be captured as an ADR, because the Coding Agent needs to know which trigger to implement.
+2. **Session refresh trigger:** Must Have M-01 requires that the service maintains a live authenticated session. When should session refresh be attempted — proactively before expiry (e.g., if less than 5 minutes remain), or reactively on a 401 response? This decision must be captured as an ADR, because the Coding Agent needs to know which trigger to implement.
 
-3. **Multi-organisation state:** When a user disconnects one Xero organisation, what happens to the invoices already ingested for that organisation? Are they retained in the canonical schema, or deleted? The team has not addressed this edge case; it must be resolved in this session or explicitly parked.
+3. **Multi-device state:** When a user logs out on one device, what happens to their sessions on other devices? Are they left active, or is "log out everywhere" the default? The team has not addressed this edge case; it must be resolved in this session or explicitly parked.
 
 ---
 
 ## Expected Outputs
 
-- **Gherkin feature file:** Scenarios covering all Must Have items M-01 and M-02 — connect flow, disconnect flow, reconnect flow, multi-organisation association, and OAuth error handling
-- **ADR-001:** Token storage and refresh approach — the decision on where tokens are stored and when refresh is triggered, with rationale and alternatives considered
-- **Data dictionary entries:** Field definitions for `user_id`, `organisation_id`, `access_token`, `refresh_token`, `token_expiry`, `connected_at`
+- **Gherkin feature file:** Scenarios covering all Must Have items M-01 and M-02 — login flow, logout flow, session refresh, multi-device sessions, and authentication error handling
+- **ADR-001:** Session storage and refresh approach — the decision on where sessions are stored and when refresh is triggered, with rationale and alternatives considered
+- **Data dictionary entries:** Field definitions for `user_id`, `session_token`, `device_label`, `expires_at`, `created_at`
 
 ---
 
@@ -244,11 +246,11 @@ No ADRs exist yet. The requirements session will need to produce at least one AD
 This group will be assessed as complete when:
 
 1. Every Must Have item in scope (M-01 and M-02 from the Scope Document) is covered by at least one Gherkin scenario
-2. Every scenario is internally consistent with the domain glossary definitions, in particular using "Organisation" not "Account" or "Tenant"
-3. ADR-001 is present and records a concrete, testable approach to token storage and refresh trigger
-4. Data dictionary entries specify precise types, formats, and constraints for all six OAuth credential fields
-5. The multi-organisation disconnect edge case is either: (a) resolved with a specific behaviour specified in a scenario, or (b) explicitly parked with a parking lot entry and a rationale
-6. The term "Account" does not appear in any artefact when referring to a Xero organisation — "Organisation" is used throughout
+2. Every scenario is internally consistent with the domain glossary definitions, in particular using "Session" not "Login" or "Token" when referring to the stored record
+3. ADR-001 is present and records a concrete, testable approach to session storage and refresh trigger
+4. Data dictionary entries specify precise types, formats, and constraints for all five session fields
+5. The multi-device logout edge case is either: (a) resolved with a specific behaviour specified in a scenario, or (b) explicitly parked with a parking lot entry and a rationale
+6. The term "Login" does not appear in any artefact when referring to the stored session record — "Session" is used throughout
 
 ---
 
@@ -260,7 +262,7 @@ Upload only committed repository artefacts, or provide repository links if the t
 2. `planning/02_domain_glossary.md`
 3. `planning/03_scope_document.md`
 4. `log/session_1_foundation_pack_handoff.md`
-5. This brief: `planning/requirements_briefs/RB-001_xero-oauth-connection.md`
+5. This brief: `planning/requirements_briefs/RB-001_session-authentication.md`
 ```
 
 ## Notes for the maintaining agent

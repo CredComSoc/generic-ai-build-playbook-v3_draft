@@ -61,43 +61,45 @@ review_trigger: string       # one sentence: condition under which to revisit
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
-# ADR-001: OAuth Token Storage in PostgreSQL with Proactive Refresh
+# ADR-001: Session Token Storage via Auth.js with Proactive Refresh
 
 **Date:** 2026-05-16
 **Status:** Accepted
-**Module Build:** Insight Membership Data Pipeline
+**Module Build:** User Registration and Account Management
 
 ---
 
 ## Context
 
-The Insight Membership Data Pipeline service must maintain a live OAuth 2.0 connection to one or more Xero organisations per user. This requires storing access tokens and refresh tokens persistently and refreshing them before they expire. Two storage options were considered: (1) PostgreSQL (the existing data store for this Module Build), and (2) an external secrets manager such as AWS Secrets Manager or HashiCorp Vault.
+The User Registration and Account Management module must maintain a live authenticated session per user across the Tasks web app and any future mobile client. This requires storing session tokens persistently and refreshing them before they expire. Two storage options were considered: (1) PostgreSQL, via Auth.js's database session strategy, and (2) stateless JWT sessions with no database record.
 
-Two refresh trigger strategies were also considered: (1) proactive refresh — check token expiry on each API call and refresh if less than 5 minutes remain; (2) reactive refresh — attempt the API call, catch a 401 Unauthorized response, and then refresh.
+Two refresh trigger strategies were also considered: (1) proactive refresh — check token expiry on each request and refresh if less than 5 minutes remain; (2) reactive refresh — attempt the request, catch a 401, and then refresh.
 
-This decision must be captured as an ADR because the Coding Agent's implementation of the `getValidAccessToken()` function depends on knowing both the storage location and the refresh trigger, and the two choices interact.
+This decision must be captured as an ADR because the Coding Agent's implementation of the `getValidSession()` helper depends on knowing both the storage location and the refresh trigger, and the two choices interact.
 
 ## Decision
 
-OAuth tokens (access token, refresh token, token expiry timestamp) are stored in the `xero_connections` table in PostgreSQL. The `getValidAccessToken(organisationId: string)` function in `src/auth/xeroAuth.ts` must implement proactive refresh: before returning the access token, it checks whether the token will expire within 5 minutes (`token_expiry - now() < 5 minutes`). If so, it calls the Xero token refresh endpoint, updates the `xero_connections` record, and returns the new access token. The 5-minute proactive window is not configurable at runtime.
+Sessions are stored in the `sessions` table in PostgreSQL via Auth.js's database session strategy. The `getValidSession(userId: string)` function in `src/auth/session.ts` must implement proactive refresh: before returning the session, it checks whether the token will expire within 5 minutes (`expires_at - now() < 5 minutes`). If so, it rotates the session, updates the `sessions` record, and returns the refreshed session. The 5-minute proactive window is not configurable at runtime.
 
 ## Rationale
 
-PostgreSQL is the only persistent storage layer in scope for this Module Build (Working Brief, Section 4; Scope Document W-01 excludes additional infrastructure). Using an external secrets manager would require provisioning out-of-scope infrastructure on Railway.
+PostgreSQL is the only persistent storage layer in scope for this Module Build (Working Brief, Section 4). Stateless JWT sessions were rejected because they cannot be revoked server-side, which conflicts with the "log out everywhere" requirement in the account-management scope.
 
-Proactive refresh was chosen over reactive refresh because the Xero integration module is event-driven: a webhook event triggers invoice retrieval, and a reactive 401 during retrieval would require an additional round-trip that adds latency and complexity. Proactive refresh ensures a valid token is always available at the point of use. The 5-minute window provides margin for network latency without being so long that it causes unnecessary refresh calls.
+Proactive refresh was chosen over reactive refresh because it keeps every request latency-predictable: a reactive 401-then-retry pattern would add a round trip to the first request after expiry, which is disproportionately visible on the mobile client's poorer connections. Proactive refresh ensures a valid session is always available at the point of use. The 5-minute window provides margin for clock skew without being so long that it causes unnecessary refresh calls.
 
 ## Consequences
 
-1. The `xero_connections` table must include the fields `access_token` (encrypted), `refresh_token` (encrypted), `token_expiry` (timestamp), and `organisation_id` (foreign key to the organisations table). See data dictionary for field specifications.
-2. Tokens are stored encrypted at rest; the encryption key is an environment variable (`XERO_TOKEN_ENCRYPTION_KEY`). This is a Must Have security constraint.
-3. The `getValidAccessToken()` function is the single point of access for Xero API calls. No other function in the codebase may read tokens directly from the database.
-4. If the Xero refresh endpoint returns an error (e.g., the user has revoked access), the `xero_connections` record must be marked as `disconnected` and the error must be logged with the `organisation_id` and timestamp.
+1. The `sessions` table must include the fields `session_token` (hashed), `expires_at` (timestamp), and `user_id` (foreign key to the users table). See data dictionary for field specifications.
+2. Session tokens are hashed at rest; Auth.js handles this natively via its Prisma adapter. This is a Must Have security constraint.
+3. The `getValidSession()` function is the single point of access for session validation. No other function in the codebase may read session tokens directly from the database.
+4. If session rotation fails (e.g., the underlying user record was deleted), the session must be invalidated and the request treated as unauthenticated, not retried silently.
 
 ## Review Trigger
 
-Revisit if Xero changes its token expiry policy to less than 10 minutes, making the 5-minute proactive window insufficient, or if a secrets manager becomes a confirmed Module Build requirement.
+Revisit if Auth.js's database session strategy changes its rotation semantics in a future major version, or if a mobile client with offline requirements makes stateless sessions a confirmed Module Build requirement.
 ```
 
 ## Notes for the maintaining agent
