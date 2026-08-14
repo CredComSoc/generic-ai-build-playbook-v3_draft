@@ -52,7 +52,7 @@ items:
     path: string                 # GitHub URL or repository slug
     creation_route: coach-created | human-created | already-existed | queued
     detail: string               # initial commit status, default branch, branch protection status
-    working_branch: string       # named module branch, e.g. mb02-build, or equivalent review path
+    working_branch: string       # MUST use {campaign}/requirements or {campaign}/build convention (see CONVENTIONS.md §4)
     review_before_main: complete | blocked
 
   hosting_configuration:
@@ -121,7 +121,7 @@ working_brief_status_set_to: complete | pending  # MUST be 'complete' if local i
 **Path:** `{{org/repo-name or GitHub URL}}`
 **Creation Route:** {{coach-created | human-created | already-existed | queued}}
 **Detail:** {{Initial commit present; default branch set; README committed; branch protection rules if applicable.}}
-**Working Branch / Review Path:** `{{module-scoped branch name, e.g. mb02-build, or equivalent PR-style review path}}`
+**Working Branch / Review Path:** `{{MUST use {campaign}/requirements or {campaign}/build convention — see CONVENTIONS.md §4}}`
 **Review Before Main:** {{complete | blocked — confirm how ticket decomposition, implementation, and bolt-ons will be reviewed before reaching main}}
 
 ---

@@ -31,6 +31,12 @@ Run through every item. **All must be satisfied** for authorisation to proceed.
 8. [ ] Preflight has been run for the new Build Repo, OR is queued
        as the Module Build Coach's first action
        (preflight_report.md exists or is the first deliverable).
+9. [ ] Clean-state declaration confirmed for [WORKING] main
+       (see CONVENTIONS.md §5.1): zero open campaign branches;
+       programme_state_summary.md is current; zero unresolved PADRs;
+       zero stale path references; no duplicate PADR numbers.
+       The declaration must be recorded in programme_state_summary.md §3
+       before this authorisation memo is committed.
 ```
 
 If any precondition fails, **do not authorise.** Surface the failed precondition and the work required to clear it. The operator and founder may choose to defer the Module Build until the precondition is met.
@@ -88,12 +94,27 @@ Either:
 
 If neither, do not authorise.
 
+### 9. Clean-state declaration
+
+Before committing this authorisation memo, verify all five conditions in `CONVENTIONS.md` §5.1 are met:
+
+1. `git branch -r | grep -v main` — confirm zero open campaign branches.
+2. `programme/foundation_pack/programme_state_summary.md` reflects actual state.
+3. PADR index shows no "Bundle only" entries for merged campaigns.
+4. Stale-path grep returns zero results:
+   ```bash
+   grep -r "specs/drafts\|module_build_briefs" . --include="*.md" | grep -v ".git"
+   ```
+5. No duplicate PADR numbers in `programme/adrs/`.
+
+If any condition fails, do not authorise. Resolve the condition first (use `prompts/programme_coach/campaign_closure.md` if a previous campaign has not been formally closed). Record the clean-state declaration as an update to `programme_state_summary.md` §3 before committing the authorisation memo.
+
 ## The authorisation memo
 
-When all eight preconditions are met, produce the authorisation memo. Template:
+When all nine preconditions are met, produce the authorisation memo. Template:
 
 ```markdown
-# MB-XXX Authorisation Memo
+# {Campaign} Authorisation Memo
 
 **Date:** [date]
 **Programme:** [Programme name]
@@ -102,8 +123,8 @@ When all eight preconditions are met, produce the authorisation memo. Template:
 **Founder:** [name]
 
 ## Module Build identification
-- **Name:** [Module Build name]
-- **Module ID:** MB-XXX
+- **Name:** [Campaign name] (e.g., Billing, Onboarding)
+- **Campaign ID:** {campaign} (use `MB-XXX` for legacy module-build style; use campaign name for new campaigns — see `CONVENTIONS.md` §3)
 - **Foundation Repository:** [GitHub URL or repository slug]
 - **Working Repo:** [GitHub URL or repository slug — repository the Module Build Coach writes to]
 - **Build Repo(s):** [GitHub URL(s), repository slug(s), or `Not yet created — creation route below`]
@@ -118,6 +139,7 @@ When all eight preconditions are met, produce the authorisation memo. Template:
 6. Founder availability confirmed: [period]
 7. GitHub Build Repo creation route: [already exists / coach-created after confirmation / human-created / queued before implementation]
 8. Preflight: [Complete / queued as first action]
+9. Clean-state declaration: [date confirmed; all five CONVENTIONS.md §5.1 conditions met]
 
 ## Module Build Coach instantiation
 - **System prompt:** prompts/module_build_coach/system.md
@@ -144,7 +166,7 @@ Operator confirmation: [name, date]
 Founder confirmation: [name, date]
 ```
 
-Commit to `programme/authorisations/MB-XXX_authorisation.md`. Update `SUMMARY.md` in the same commit.
+Commit to `programme/authorisations/{campaign}_authorisation.md` (e.g., `billing_authorisation.md`). For legacy MB-XXX style, use `MB-XXX_authorisation.md`. Update `SUMMARY.md` in the same commit.
 
 ## What you do not do
 

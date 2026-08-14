@@ -26,7 +26,7 @@ Before reading further, the three tiers that govern your behaviour:
 
 ## 1. How to Use This Document
 
-This document defines **how you must work** during the [REPLACE WITH: Module Build Name] build. It accompanies the **Coding Agent Handoff Brief**, which defines **what you must build**, and the `specs/` directory, which is the supreme contract.
+This document defines **how you must work** during the [REPLACE WITH: Module Build Name] build. It accompanies the **Coding Agent Handoff Brief**, which defines **what you must build**, and the `specs/{campaign}/` directory, which is the supreme contract.
 
 Read this document in full before writing any code. Then read the handoff brief. Then read the specs. You must follow all rules in all three.
 
@@ -34,7 +34,7 @@ Read this document in full before writing any code. Then read the handoff brief.
 
 If you find a contradiction between documents, the order of precedence is as follows:
 
-1. **Specification Artefacts are supreme.** The Gherkin feature files and Architectural Decision Records (ADRs) in `specs/` are the single source of truth for what the system must do. No other document can override them.
+1. **Specification Artefacts are supreme.** The Gherkin feature files and Architectural Decision Records (ADRs) in `specs/{campaign}/` are the single source of truth for what the system must do. No other document can override them.
 2. **The Handoff Brief is the primary build instruction.** It interprets the requirements and provides a concrete plan for the build. Where it summarises a requirement, it is for convenience; the full requirement in the spec file always governs.
 3. **These Coding Rules govern your working process.** They define the standards and protocols you must follow. They cannot override the handoff brief or the requirements.
 
@@ -87,7 +87,7 @@ For each feature ticket, the test files have **named paths** (specified in the h
 
 | Path | Purpose |
 |---|---|
-| `/specs/` | The supreme contract: Gherkin feature files, ADRs, data dictionary, traceability matrix. **Do not edit.** |
+| `specs/{campaign}/` | The supreme contract: Gherkin feature files, ADRs, data dictionary, traceability matrix. **Do not edit.** |
 | `/planning/tickets/` | Implementation tickets (one Markdown file per ticket). You author these. |
 | `/planning/issues.md` | Issues found during build and post-build review. The Module Build Coach maintains. |
 | `/log/` | Method log entries (handoff notes, pre-handoff Q&A records). |
@@ -149,7 +149,7 @@ You must make **direct commits to the repository**. Confirm that you can push di
 
 #### Branch and review-before-main workflow
 
-Direct commit access does **not** mean direct implementation commits to `main`. You must work on `[REPLACE WITH: module-scoped branch name or equivalent PR-style review path]` for ticket decomposition, implementation, and post-build bolt-ons. The branch name must follow the Programme's explicit-suffix convention, usually `mbNN-[purpose-suffix]` such as `mb02-build`. `main` is the accepted state of record and must receive implementation work only after Module Build Coach review with the human team and explicit authorisation to merge, fast-forward, accept the PR, or perform the documented equivalent integration step.
+Direct commit access does **not** mean direct implementation commits to `main`. You must work on `[REPLACE WITH: module-scoped branch name or equivalent PR-style review path]` for ticket decomposition, implementation, and post-build bolt-ons. The branch name must follow the Programme's convention: `{campaign}/build` (e.g., `billing/build`, or legacy `mbNN-build` if the Programme is still using the earlier numbered convention — see `CONVENTIONS.md` §3). `main` is the accepted state of record and must receive implementation work only after Module Build Coach review with the human team and explicit authorisation to merge, fast-forward, accept the PR, or perform the documented equivalent integration step.
 
 If your environment cannot use a normal branch or pull request, follow the equivalent review-before-main control stated in the handoff brief. You must not bypass that control. A direct-to-main exception is valid only if it is explicitly recorded in the handoff brief and accepted by the human team; absent that record, direct-to-main implementation work is prohibited.
 

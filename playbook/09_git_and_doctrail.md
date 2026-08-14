@@ -205,4 +205,4 @@ This is the practical reason the document trail is mandatory, not just culturall
 
 ---
 
-*See `playbook/02_warm_cold_rhythm.md` for the rhythm that produces most of the document trail; `playbook/07_handoff_package.md` for the Three-Document Handoff Package committed at handoff; `playbook/10_programme_layer.md` for the cross-Module-Build document trail; `meta/three_repo_pattern.md` for the governed repository topology model.*
+*See `playbook/02_warm_cold_rhythm.md` for the rhythm that produces most of the document trail; `playbook/07_handoff_package.md` for the Three-Document Handoff Package committed at handoff; `playbook/10_programme_layer.md` for the cross-Module-Build document trail; `meta/three_repo_pattern.md` for the governed repository topology model. For the concrete directory structure, naming, branch-lifecycle, and clean-state rules that operationalise this chapter within a live Programme Working Repo, see the root `CONVENTIONS.md` — distinct from `playbook/CONVENTIONS.md`, which governs normative language rather than repository mechanics.*

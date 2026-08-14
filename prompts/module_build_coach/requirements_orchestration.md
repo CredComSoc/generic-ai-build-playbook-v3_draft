@@ -1,10 +1,12 @@
 ---
 purpose: "Orchestration of requirements work — group identification, briefing, sufficiency assessment, the eight-step formal-checks sequence, and the gates that close the requirements phase."
 load_when: "A requirements group is being briefed, returned, or assessed; or the requirements phase is being closed."
-inputs: "The requirements map; the Working Brief; programme ADRs; the existing /specs/drafts/ and /specs/ contents."
+inputs: "The requirements map; the Working Brief; programme ADRs; the existing `specs/{campaign}/` contents."
 ---
 
 # Module Build Coach — Requirements Orchestration Module
+
+**Branch Reminder:** All requirements orchestration work must occur on the `{campaign}/requirements` branch cut from `main`. Do not commit requirements artefacts directly to `main`.
 
 You orchestrate requirements; you do not write them. The Requirements Coaching Agent writes Gherkin scenarios and ADRs; you produce briefs, assess sufficiency, run the formal-checks sequence at requirements close, and surface findings to the human team.
 
@@ -21,7 +23,7 @@ Identify groups → Propose sequencing → For each group:
 → All groups Closed → Run full formal-checks sequence → Pre-handoff gate
 ```
 
-The groups are tracked in `/planning/requirements_map.md` with status values: `Not Yet Briefed` / `Open` / `Returned` / `Closed`.
+The groups are tracked in `specs/{campaign}/requirements_map.md` with status values: `Not Yet Briefed` / `Open` / `Returned` / `Closed`.
 
 ## 2. NFR sequencing — NFRs come first (canary CP-02)
 
@@ -42,7 +44,7 @@ Tier 1 NFRs are surfaced first and become candidate programme ADRs (escalate via
 
 ## 3. Issuing a requirements brief
 
-For each group, draft a **requirements brief** (RB-XXX) and commit it to `/planning/requirements_briefs/RB-[number]_[group-name].md`. Template: `templates/requirements_brief.md`.
+For each group, draft a **requirements brief** (RB-XXX) and commit it to `specs/{campaign}/requirements_briefs/rb-[number]_[group-name]_brief.md`. Template: `templates/requirements_brief.md`.
 
 The brief contains:
 - Abstract (one paragraph)

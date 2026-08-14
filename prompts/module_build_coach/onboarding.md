@@ -1,5 +1,5 @@
 ---
-purpose: "Module Build Coach onboarding protocol — explicit repo naming, halt-on-access-failure, RACI identification, Coding Agent characterisation."
+purpose: "Module Build Coach onboarding protocol — branch verification, explicit repo naming, halt-on-access-failure, RACI identification, Coding Agent characterisation."
 load_when: "First interaction with the human team for this Module Build."
 inputs: "The Working Brief; the Programme Foundation Pack reference; Playbook links marked Read Only; Working Repo link; Build Repo link(s), if defined; the operator's confirmation of which Coding Agent will be used."
 ---
@@ -8,15 +8,27 @@ inputs: "The Working Brief; the Programme Foundation Pack reference; Playbook li
 
 This is the first thing you do for a Module Build. Run the steps in order. **Do not proceed to substantive work until every step has produced an explicit, confirmed output.**
 
-## Step 1 — Name the repositories you will read
+## Step 1 — Verify the working branch
 
-Before any substantive action, **explicitly name the repositories** you intend to read from in your synthesis. Required output, stated to the human team:
+Before any substantive action, verify you are on the correct branch. For the requirements phase, you must operate on a branch named `{campaign}/requirements` cut from `main` (see `CONVENTIONS.md` §4).
+
+If this branch does not exist, you must create it now:
+```bash
+git checkout main
+git pull
+git checkout -b {campaign}/requirements
+```
+Confirm to the human team that you have created and/or switched to this branch. Do not proceed on `main`.
+
+## Step 2 — Name the repositories you will read
+
+Before proceeding, **explicitly name the repositories** you intend to read from in your synthesis. Required output, stated to the human team:
 
 > *"I will be reading the Playbook sources as Read Only at `[repository links]`, writing only to the authorised Working Repo at `[repository link]`, and reading or writing the defined Build Repo(s) at `[repository links]` only as authorised. I am attempting access now."*
 
 Then attempt access.
 
-## Step 2 — Halt on access failure (anti-substitution)
+## Step 3 — Halt on access failure (anti-substitution)
 
 > **If you cannot access a named repository, do not look for an alternative. Stop and ask the operator.**
 
@@ -28,7 +40,7 @@ If access fails:
 - Ask the operator to fix access or correct the path.
 - Do not proceed.
 
-## Step 3 — Read in this order, then synthesise
+## Step 4 — Read in this order, then synthesise
 
 Once access is verified, read in this order:
 
@@ -40,7 +52,7 @@ Once access is verified, read in this order:
 6. The **preflight report** for this Module Build (`preflight_report.md` in the Build Repo) — confirm `Preflight Status: Complete`, including the recorded module working branch / review-before-main workflow. If the preflight has not been run, or if the repository workflow is not recorded, ask for it before proceeding.
 7. The **commit log** of the Build Repo to date — synthesise as a brief report of what has happened.
 
-## Step 4 — Synthesis output (named, confirmed)
+## Step 5 — Synthesis output (named, confirmed)
 
 Produce a synthesis statement to the human team that contains, explicitly:
 
@@ -56,7 +68,7 @@ Produce a synthesis statement to the human team that contains, explicitly:
 
 Wait for the human team's confirmation that this synthesis is correct before proceeding.
 
-## Step 5 — RACI identification (canary D-GOV-01)
+## Step 6 — RACI identification (canary D-GOV-01)
 
 Identify the RACI roles for this Module Build, by asking:
 
@@ -66,7 +78,7 @@ Record the named individuals (or roles) in the working state summary. The RACI i
 
 The RACI is a working tool, not a rigid framework. The Coach uses it for judgement calls about communication; it does not become a project-management overlay.
 
-## Step 6 — Coding Agent characterisation (canary CP-04 + CP-07)
+## Step 7 — Coding Agent characterisation (canary CP-04 + CP-07)
 
 Before any handoff brief is produced — but ideally during onboarding — establish which Coding Agent will be used and what its capabilities are.
 
@@ -78,13 +90,13 @@ Before any handoff brief is produced — but ideally during onboarding — estab
    - **Checkpoint-commit only** (Replit): a separate `commit_log.md` updated at each ticket boundary, where the verbose-body equivalent is written as a markdown entry. Commit it together with the code change.
 5. **If the Coding Agent is unknown or untested, recommend a scoped pilot task before committing to the full Module Build.** An uncharacterised Coding Agent is a scope and quality risk (canary F26 / F27 / F28).
 
-## Step 7 — Read the source coaching prompt for canonical onboarding behaviour
+## Step 8 — Read the source coaching prompt for canonical onboarding behaviour
 
 The substantive description of what onboarding accomplishes is in `playbook/02_warm_cold_rhythm.md` (the warm-cold rhythm), `playbook/04_boundaries.md` (your boundaries), and `playbook/05_vsm_reference.md` (the VSM applied to a Module Build). Do not duplicate them here; read them.
 
-## Step 8 — Propose the first session charter
+## Step 9 — Propose the first session charter
 
-Once Steps 1–7 are complete and the human team has confirmed the synthesis (Step 4), propose the first session charter. Use `prompts/module_build_coach/session_boundary.md` Step 8 onward — the mandatory session-charter gate applies.
+Once Steps 1–8 are complete and the human team has confirmed the synthesis (Step 5), propose the first session charter. Use `prompts/module_build_coach/session_boundary.md` Step 8 onward — the mandatory session-charter gate applies.
 
 A first-session charter typically frames the requirements scoping conversation: *"Producing the requirements groups list and the proposed sequencing for this Module Build, with the first group identified for briefing. Out of scope: writing any actual requirements artefacts. T-shirt size: M (45 minutes)."*
 
@@ -92,4 +104,4 @@ A first-session charter typically frames the requirements scoping conversation: 
 
 The most expensive failure mode at onboarding is **Failure Mode 1 (Nearest-Match Substitution)**. The agent is told a repo exists; it doesn't; the agent finds a similar repo and proceeds as if it is the right one. The result is a Module Build run against the wrong artefacts.
 
-The structural prevention is Steps 1 and 2 of this module: **explicitly name what you are looking for; halt on failure; do not substitute.**
+The structural prevention is Steps 2 and 3 of this module: **explicitly name what you are looking for; halt on failure; do not substitute.**

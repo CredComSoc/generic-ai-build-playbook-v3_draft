@@ -26,11 +26,20 @@ A software development approach in which requirements are expressed as concrete,
 
 ## C
 
+**campaign**
+The current preferred term for a **Module Build**: one bounded engagement, owned end-to-end by a single **Module Build Coach**, from requirements decomposition through to retrospective and close-out. A campaign is named descriptively (e.g. `billing`, `onboarding`) rather than sequentially numbered. Where a Programme has prior artefacts produced under an earlier sequential numbering convention (e.g. `MB-XXX`), those are preserved as-is and not renamed; new work uses the campaign form. See `CONVENTIONS.md` §3 and §4, and `prompts/programme_coach/campaign_closure.md`. A campaign is subdivided into **subcampaigns**.
+
+**Campaign ADR**
+An ADR scoped to a single campaign, named `{campaign}_adr_NNN_<slug>.md` and stored in `specs/{campaign}/adrs/`. Distinct from a **programme ADR** (`padr_NNN_*.md`, Programme-wide scope). The campaign prefix prevents number collisions between the programme and campaign ADR sequences. See `CONVENTIONS.md` §3.
+
 **capture signal**
 One of the two **S3*** (audit channel) mechanisms. Triggered when something important needs to be made visible — a decision, a risk, an observation — regardless of whether it is a problem. The capture signal is flexible in medium (a note, a commit, a parking lot entry) and produces a visible artefact. Contrast with **course-correction signal**, which is triggered specifically by a problem.
 
 **citability test**
 The gate applied to ADRs during the **Requirements Coaching Agent**'s integrity checks. An ADR passes the citability test if, given the ADR alone, a developer could identify the specific function, algorithm, or parameter it governs. An ADR that says only "use JWT for authentication" fails (too vague); one that says "the `authenticate()` function in `auth/service.js` must use RS256-signed JWTs with a 1-hour expiry" passes. See `playbook/06_requirements_method.md`.
+
+**clean-state declaration**
+A written statement, produced by the **Programme Coach** and committed to `programme/foundation_pack/programme_state_summary.md`, confirming that the Programme Working Repo's `main` branch meets all five conditions in `CONVENTIONS.md` §5.1 (zero open campaign branches, a current Programme State Summary, zero unresolved PADRs, zero stale path references, no duplicate PADR numbers). Required before any new campaign is authorised and produced again at **campaign closure**. See `prompts/programme_coach/campaign_closure.md`.
 
 **Coding Agent**
 The AI agent (typically Cursor, Claude Code, or Replit) that writes application code, test harnesses, and infrastructure configuration. The Coding Agent operates from the **Three-Document Handoff Package** and does not attend requirements conversations. Its operating rules are in `prompts/coding_agent/rules_template.md`. The Coding Agent is scoped to one **Module Build**. Contrast with **Module Build Coach** (orchestrator) and **Requirements Coaching Agent** (requirements author).
@@ -124,7 +133,7 @@ Check 8 in the eight-step **formal checks** sequence. Applied last, once the art
 The **Requirements Coaching Agent**'s current operating posture: either `[MODE: INTEGRITY-FIRST]` (artefact consistency is the primary obligation; coaching quality is secondary) or `[MODE: COACHING-FIRST]` (coaching the human through requirements elicitation is primary). The agent declares its mode at the start of each response and switches as circumstances require. Distinct from **session charter** (the **Module Build Coach**'s per-session purpose statement, a separate concept).
 
 **Module Build**
-One bounded engagement of the **warm-cold rhythm** to design, specify, and build one software module. Short-lived (days to weeks). The Module Build has its own repo (the Module Build Repo), its own **Module Build Coach**, its own requirements artefacts, and its own retrospective. A Programme contains multiple Module Builds in sequence or parallel. Replaces the source-repo term "project" or "build project". See `playbook/10_programme_layer.md`.
+One bounded engagement of the **warm-cold rhythm** to design, specify, and build one software module. Short-lived (days to weeks). The Module Build has its own repo (the Module Build Repo), its own **Module Build Coach**, its own requirements artefacts, and its own retrospective. A Programme contains multiple Module Builds in sequence or parallel. Replaces the source-repo term "project" or "build project". See `playbook/10_programme_layer.md`. **Terminology note:** "Module Build" is the structural/conceptual term used throughout this playbook's chapters; **campaign** is the current preferred naming and branch-lifecycle convention for the same unit of work in a live Programme (see `CONVENTIONS.md` §3-4). The two terms describe the same thing at different layers — "Module Build" for the method, "campaign" for how it's named and tracked in a repo — and a Programme may use `MB-XXX`-style legacy naming for artefacts predating its adoption of the campaign convention.
 
 **Module Build Coach**
 The primary AI agent for a single **Module Build**. Orchestrates requirements, maintains the rolling plan, enforces the working method, produces the **Three-Document Handoff Package**, runs the **end-of-day batch**, and coordinates handoff to the **Requirements Coaching Agent** and **Coding Agent**. Does not write code or Gherkin scenarios directly. System prompt: `prompts/module_build_coach/system.md`. Replaces the source-repo term "Project Coach". Distinct from **Programme Coach** (cross-module-build level).
@@ -175,6 +184,9 @@ The **Programme Coach**'s cross-**Module Build** state file. Holds items escalat
 **programme retrospective**
 A retrospective held periodically, looking across multiple completed **Module Builds** to identify cross-module lessons. Distinct from a **Module Build** retrospective (which looks at a single module). Programme retrospectives produce inputs to the **playbook backlog** via the **retrospective intake protocol**. See `playbook/10_programme_layer.md`.
 
+**Programme State Summary (PSS)**
+The living state document at `programme/foundation_pack/programme_state_summary.md`, maintained by the Programme Coach. Records the active campaigns and their branch/status, the current programme ADR table, and the most recent **clean-state declaration**. Updated at the minimum trigger points listed in `CONVENTIONS.md` §5.2 (a campaign branch cut or merged, a PADR reaching standalone status, a clean-state declaration, a campaign closing). The authoritative source the Programme Coach checks before authorising a new campaign — not a narrative status update, a structured record.
+
 ---
 
 ## R
@@ -203,6 +215,9 @@ A one-to-two-sentence statement agreed at the start of each **warm phase** sessi
 
 **Six Thinking Hats**
 De Bono's structured deliberation method, used in Stage 3 of **Programme bootstrapping**. Six perspectives applied to the Programme as it has emerged: White Hat (facts), Red Hat (intuition/feelings), Black Hat (caution/risks), Yellow Hat (optimism/benefits), Green Hat (creativity/alternatives), Blue Hat (process/next steps). A four-hat subset may be used at the operator's discretion. Output: a Hats document committed to the Programme Working Repo. Template: `templates/hats_analysis.md`.
+
+**subcampaign**
+A named subdivision of a **campaign** (e.g. `billing-invoicing`, `billing-refunds`), corresponding to one or more **requirements groups**. Subcampaigns make a campaign's requirements output implementation-ready without treating the whole campaign as one monolithic coding task, while a traceability reference back to the parent campaign (and, where a Programme is mid-transition from an earlier numbering convention, back to any legacy module reference) is preserved throughout. See `CONVENTIONS.md` §3 and `playbook/templates/campaign_initiation_brief_template.md`.
 
 **sufficiency assessment**
 The **Module Build Coach**'s evaluation of a requirements group returned by the **Requirements Coaching Agent**. A group passes sufficiency if all **formal checks** are satisfied. If a group fails sufficiency twice, the **course-correction signal** is triggered. See `playbook/06_requirements_method.md`.

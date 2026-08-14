@@ -18,6 +18,7 @@ ai-build-playbook/
 ├── README.md          This file
 ├── QUICKSTART.md      Step-by-step guide for a new operator
 ├── GLOSSARY.md        Canonical term definitions (start here for vocabulary)
+├── CONVENTIONS.md     Repository directory structure, naming, and campaign branch lifecycle
 │
 ├── playbook/          The methodology: 12 numbered chapters (start with 00_overview.md)
 ├── prompts/           Agent system prompts and modules, organised by agent role
