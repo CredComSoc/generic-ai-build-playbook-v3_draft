@@ -10,6 +10,8 @@ The principle, stated once: **a handoff prompt routes and contextualises; it nev
 
 Whenever one agent hands off to another that runs as a separate task — Programme Coach → Module Build Coach, Module Build Coach → Requirements Coaching Agent, Module Build Coach → Coding Agent, or any resumption of a coach in a fresh task. One instantiation per role transition.
 
+**When this template is not enough.** The single "Repository and source links" block below is sufficient when the incoming coach reads from at most one Working Repo and one Build Repo, at a stable branch, for a short-lived task. Where a campaign spans more than one repository, cites many files across different repos or branches within one document, or needs to keep a legacy traceability frame distinct from its own campaign identity, use `templates/campaign_initiation_brief_template.md` §10 instead — the fuller "Required source-access discipline" pattern, and its per-reference `[REPO - branch]` inline tagging (see `templates/programme_coach_assessment_prompt.md` and `templates/programme_coach_integration_review_prompt.md` for that tagging convention applied to a Programme Coach gate prompt). That pattern supersedes this one for any campaign-scoped commission; this template remains the right choice for short, single-repository role handoffs.
+
 ## Rules (MUST)
 
 - The prompt MUST name the governing `system.md` and the first module file to load, and MUST instruct the agent to treat those files as authoritative.

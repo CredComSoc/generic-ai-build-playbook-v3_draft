@@ -185,6 +185,8 @@ Every Module Build Coach and Requirements Coaching Agent briefing must include a
 
 This rule applies to authorisation memos, coach instantiation prompts, Module Build handoff briefs, and Requirements Briefs. If a needed document has not been committed and pushed, the correct action is to commit/push it or ask the operator to do so before issuing the brief.
 
+For a campaign that spans more than one repository, cites many files across different repos or branches, or needs to keep a legacy traceability frame distinct from its own campaign identity, this single link-block pattern is not enough on its own — use `templates/campaign_initiation_brief_template.md` §10 (the fuller "Required source-access discipline" table) and, where a document cites many individual paths, the per-reference `[REPO - branch]` inline tagging convention demonstrated in `templates/programme_coach_assessment_prompt.md` and `templates/programme_coach_integration_review_prompt.md`. The block above remains sufficient for short, single-repository role handoffs (`templates/coach_instantiation_prompt.md`).
+
 ---
 
 ## 11. The audit trail enables the retrospective
