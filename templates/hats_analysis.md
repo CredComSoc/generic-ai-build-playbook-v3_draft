@@ -116,12 +116,14 @@ The body follows the structure of the operational exemplar verbatim. One section
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
-# Six Thinking Hats: Local Loop Insight Membership Programme
+# Six Thinking Hats: Tasks Programme
 
 **Question under consideration:** Given what we know about the Programme's direction, scope, and constraints, what is the right way to sequence the build, and what risks must we actively manage?
 **Date:** 2026-04-30
-**Participants:** Tom, Dil, Paul, Yani
+**Participants:** Sam, Maria, Priya
 **Hats used:** Six
 
 ---
@@ -130,13 +132,13 @@ The body follows the structure of the operational exemplar verbatim. One section
 
 *What we know; what we do not know; what data informs the decision.*
 
-- Yani has demonstrated a working Xero OAuth connector in Codex: connect, disconnect, reconnect, and multi-organisation handling, achieved in three or four prompts.
-- Xero has changed its API, pricing, and permissions model since the previous build. AI agents do not have the latest Xero documentation; manual intervention is required to interpret error logs and apply current documentation.
-- Xero now requires a paid startup plan; the free developer tier (25 connections) no longer exists. Financial services partner status may offer more favourable terms.
-- Xero supports webhooks (callback URLs), enabling event-driven ingestion rather than polling.
-- The team has experience with Railway and PostgreSQL from prior Module Builds.
-- The auth build-vs-borrow decision is open; it has a cross-ecosystem constraint that a per-Module-Build decision would not respect.
-- We do not yet know: Xero partner eligibility outcome; how long the first Module Build will take; whether the two-service architecture (pipeline + front end) can be independently deployed and tested.
+- Priya has demonstrated a working Auth.js integration in a prior project: login, logout, session refresh, and multi-device handling, achieved in a short prototype.
+- Auth.js has moved through several major-version changes recently. AI agents do not always have the latest migration guidance; manual intervention is required to interpret error logs and apply current documentation.
+- The free tiers of Vercel and Neon are sufficient for staging; a paid plan will be needed once real users are on the production database.
+- Resend supports webhooks for delivery events, enabling event-driven bounce/complaint handling rather than polling.
+- The team has experience with Vercel and PostgreSQL from prior projects.
+- The calendar-provider build-vs-borrow decision is open; it has a cross-module constraint that a per-Module-Build decision would not respect.
+- We do not yet know: how long the first Module Build will take; whether Auth.js's database session strategy will need revisiting once a mobile client exists.
 
 ---
 
@@ -145,11 +147,11 @@ The body follows the structure of the operational exemplar verbatim. One section
 *Gut reactions; emotional resonance; unease.*
 
 - There is a strong positive feeling that the Programme is ready to build. The period of architectural uncertainty feels resolved; the mood is readiness.
-- There is excitement about Yani's Xero demo — it de-risked a piece of the build that previously felt risky.
-- There is a mild unease about the auth decision being open. Starting to build without a committed auth strategy feels uncomfortable, even if auth is not in the first Module Build.
-  - The team agreed to address auth before any Module Build with a user-facing login flow is authorised. This mitigates the unease.
-- There is a deeper unease about the API dependency risk: if Xero changes its API again during the build, it could invalidate significant work. This is not theoretical — it has happened before.
-  - The agreed mitigation is to have a developer (Yani or Paul) present during any Xero integration work, not just for code review but to interpret current documentation.
+- There is excitement about Priya's Auth.js demo — it de-risked a piece of the build that previously felt risky.
+- There is a mild unease about the calendar-provider decision being open. Starting to build without a committed provider sequence feels uncomfortable, even if calendar integration is not in the first Module Build.
+  - The team agreed to address provider sequencing before any Module Build with calendar sync is authorised. This mitigates the unease.
+- There is a deeper unease about the dependency-drift risk: if Auth.js changes its session API again during the build, it could invalidate significant work. This is not theoretical — it has happened before, on a prior project.
+  - The agreed mitigation is to have a developer (Priya) present during any auth integration work, not just for code review but to interpret current documentation.
 
 ---
 
@@ -157,14 +159,14 @@ The body follows the structure of the operational exemplar verbatim. One section
 
 *Risks, downsides, failure modes.*
 
-- **Xero API drift:** Xero's API, pricing, and permissions model has already changed significantly since the previous build. AI agents cannot be expected to know the current state of a third-party service.
-  - *Mitigation: Yani or Paul present during all Xero integration work; dedicated monitoring mailbox for Xero API announcements; treat Xero API changes as a cost-of-sales line item, not a one-off overhead.*
-- **Auth strategy deferred too long:** If the auth decision is not made before a Module Build requires user-facing login, the Module Build will be forced to make a per-module auth choice that may not work cross-ecosystem.
-  - *Mitigation: Programme ADR on auth strategy is a Must Have before MB-03 (Member Insights Front End) is authorised. Paul's research is the input to that ADR.*
-- **Scope creep in the first Module Build:** The data pipeline Module Build is well-scoped, but the team has a history of expanding scope once a Module Build is underway.
-  - *Mitigation: The Scope Document's Won't Have list explicitly names graph construction, front end, and QuickBooks connector. The Module Build Coach enforces the MoSCoW boundary.*
-- **Xero pricing makes production deployment expensive:** Without financial services partner status, the paid startup plan may be cost-prohibitive at scale.
-  - *This risk is real and unresolved. Dil to investigate partner eligibility before the production deployment decision is made. If partner status is unavailable, the commercial model may need to change.*
+- **Auth.js version drift:** Auth.js's API and session semantics have changed across major versions. AI agents cannot be expected to know the current state of a fast-moving open-source dependency.
+  - *Mitigation: Priya present during all auth integration work; dedicated monitoring mailbox for Auth.js release announcements; treat major-version upgrades as a planned line item, not a one-off overhead.*
+- **Calendar-provider decision deferred too long:** If the provider decision is not made before a Module Build requires calendar sync, the Module Build will be forced to make a per-module choice that may not generalise to a second provider.
+  - *Mitigation: Programme ADR on the sync schema is a Must Have before MB-005 (Calendar Integration) is authorised. Maria's research is the input to that ADR.*
+- **Scope creep in the first Module Build:** The account-management Module Build is well-scoped, but the team has a history of expanding scope once a Module Build is underway.
+  - *Mitigation: The Scope Document's Won't Have list explicitly names task CRUD, weekly review, and calendar sync. The Module Build Coach enforces the MoSCoW boundary.*
+- **Neon/Vercel free-tier limits make production deployment cost uncertain:** Without a clearer sense of expected user count, the point at which a paid plan becomes necessary is unknown.
+  - *This risk is real and unresolved. Maria to estimate expected early user count before the production deployment decision is made. If usage is higher than expected, the commercial model may need to change.*
 
 ---
 
@@ -172,10 +174,10 @@ The body follows the structure of the operational exemplar verbatim. One section
 
 *What could go right; the case for proceeding.*
 
-- The two-service architecture (headless pipeline + query front end) means the first Module Build can be validated in isolation — no dependency on the front end being ready.
-- The requirements-first methodology means the first Module Build's scope is locked and testable. A Coding Agent with a complete Three-Document Handoff Package can produce a working pipeline in a single build sprint.
-- The canonical schema design (platform-agnostic from the outset) means that adding a QuickBooks connector in a future Module Build will not require schema changes. This is a meaningful long-term risk reduction.
-- Yani's Xero demo confirmed that multi-organisation support — previously a known-hard problem — is solvable. This de-risks a key piece of the product-market fit story.
+- The modular architecture (account management as its own bounded module) means the first Module Build can be validated in isolation — no dependency on task CRUD being ready.
+- The requirements-first methodology means the first Module Build's scope is locked and testable. A Coding Agent with a complete Three-Document Handoff Package can produce a working module in a single build sprint.
+- The session schema design (provider-agnostic from the outset for future SSO options) means that adding a Google or GitHub OAuth login in a future Module Build will not require schema changes. This is a meaningful long-term risk reduction.
+- Priya's Auth.js demo confirmed that multi-device session handling — previously a known-hard problem — is solvable. This de-risks a key piece of the product experience.
 - The team is cohesive, motivated, and has shared context from the bootstrapping sessions. This is a strong starting position.
 
 ---
@@ -184,10 +186,10 @@ The body follows the structure of the operational exemplar verbatim. One section
 
 *Variations, creative extensions, alternative framings.*
 
-- Consider a "canary Module Build" for the Xero integration — a small, lower-stakes module (perhaps a simple Xero connection test or a read-only invoice fetch) to validate the coding agent workflow and the Railway deployment before committing to the full pipeline Module Build.
-- Design the data pipeline's internal API contract (the interface between the ingestion module and the graph construction module) before the first Module Build is finalised, so that MB-02 can start with a clear interface to build against.
-- The "requirements as reusable assets" idea (Dil's NPM-for-requirements concept) is worth exploring as a playbook extension — a library of requirement sets for common patterns (OAuth, webhook receipt, canonical schema) that can be composed and reused across Module Builds.
-- Consider a lightweight "onboarding module" for Paul and Yani — a written summary of the requirements coaching process and the Module Build method — so they can contribute meaningfully during build sessions without needing to attend all requirements sessions.
+- Consider a "canary Module Build" for the auth integration — a small, lower-stakes module (perhaps a simple login-only prototype) to validate the coding agent workflow and the Vercel deployment before committing to the full account-management Module Build.
+- Design the internal contract between account management and task CRUD (what a "current user" object exposes) before the first Module Build is finalised, so that MB-002 can start with a clear interface to build against.
+- The "requirements as reusable assets" idea (Maria's library-of-requirements concept) is worth exploring as a playbook extension — a library of requirement sets for common patterns (session handling, webhook receipt, provider-agnostic schema) that can be composed and reused across Module Builds.
+- Consider a lightweight "onboarding module" for Priya — a written summary of the requirements coaching process and the Module Build method — so she can contribute meaningfully during build sessions without needing to attend all requirements sessions.
 
 ---
 
@@ -195,23 +197,23 @@ The body follows the structure of the operational exemplar verbatim. One section
 
 *Sequencing, governance, success metrics.*
 
-- **Reframing:** The Hats analysis confirms that the first Module Build (Xero data pipeline) is the right place to start, but the team should treat it as a learning cycle as much as a delivery cycle. The first build's primary output is a working pipeline; its secondary output is a refined understanding of how long a Module Build takes and what the coaching process looks like for Paul and Yani.
+- **Reframing:** The Hats analysis confirms that the first Module Build (account management) is the right place to start, but the team should treat it as a learning cycle as much as a delivery cycle. The first build's primary output is a working module; its secondary output is a refined understanding of how long a Module Build takes and what the coaching process looks like for Priya.
 - **Success metrics for the first Module Build:**
-  - A deployable TypeScript pipeline service that passes all Gherkin scenarios
+  - A deployable Next.js module that passes all Gherkin scenarios
   - Vitest line coverage greater than 80%
-  - Railway staging deployment working
-  - Paul and Yani can describe the module's behaviour from the requirements artefacts alone
-- **Prioritisation:** Module Build 1 (Xero pipeline) is authorised immediately after Foundation Pack sign-off. Module Build 2 (graph construction) is authorised after MB-01 retrospective and after the auth Programme ADR is produced.
-- **Governance:** Auth strategy decision owned by Paul (research) and Tom/Dil (sign-off). Xero partner eligibility owned by Dil. Module Build authorisation owned by Programme Coach.
+  - Vercel staging deployment working
+  - Priya can describe the module's behaviour from the requirements artefacts alone
+- **Prioritisation:** Module Build 1 (account management) is authorised immediately after Foundation Pack sign-off. Module Build 2 (task CRUD) is authorised after MB-001's retrospective and after the session-model Programme ADR is produced.
+- **Governance:** Calendar-provider decision owned by Maria (research) and Maria/Sam (sign-off). Expected-usage estimation owned by Maria. Module Build authorisation owned by Programme Coach.
 - **Next steps:**
-  1. Tom and Dil: complete Programme Foundation Pack (Working Brief, Scope Document, Domain Glossary, Initial Module Decomposition, VSM Instantiation)
-  2. Paul: research auth build-vs-borrow options with cross-ecosystem framing
-  3. Dil: investigate Xero financial services partner eligibility
-  4. All four: sign off Foundation Pack and authorise Module Build 1
+  1. Sam and Maria: complete Programme Foundation Pack (Working Brief, Scope Document, Domain Glossary, Initial Module Decomposition, VSM Instantiation)
+  2. Maria: research calendar-provider sequencing with a provider-agnostic framing
+  3. Maria: estimate expected early user count for the production deployment decision
+  4. All three: sign off Foundation Pack and authorise Module Build 1
 
 ---
 
-If the team would like, the Programme Coach can take this analysis further and produce a concrete Module Build 1 scoping proposal — a draft Working Brief and Scope Document for the Xero data pipeline — ready for the Foundation Pack review session.
+If the team would like, the Programme Coach can take this analysis further and produce a concrete Module Build 1 scoping proposal — a draft Working Brief and Scope Document for account management — ready for the Foundation Pack review session.
 ```
 
 ## Notes for the maintaining agent
