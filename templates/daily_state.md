@@ -161,11 +161,13 @@ plan_for_tomorrow:
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
-# Daily State — Insight Membership Data Pipeline — Day 3
+# Daily State — User Registration and Account Management — Day 3
 
 **Date:** 2026-05-16
-**Day:** 3 of estimated 5
+**Day:** 3 of estimated 6
 **Produced by:** Module Build Coach
 
 ---
@@ -175,7 +177,7 @@ plan_for_tomorrow:
 | Type | Charter | Duration | Outcome |
 | :--- | :--- | :--- | :--- |
 | warm | Sufficiency check for RB-002; issue RB-003 | S | RB-002 closed; ADR-002 confirmed; RB-003 issued to Requirements Coaching Agent |
-| cold | Requirements session: canonical schema normalisation (RB-003) | M | Gherkin scenarios for M-05, M-06, M-07 produced; ADR-003 drafted; one open question surfaced (see below) |
+| cold | Requirements session: password reset behaviours (RB-003) | M | Gherkin scenarios for M-05, M-06, M-07 produced; ADR-003 drafted; one open question surfaced (see below) |
 
 ---
 
@@ -183,10 +185,10 @@ plan_for_tomorrow:
 
 | Artefact | Type | Description |
 | :--- | :--- | :--- |
-| `specs/features/normalisation.feature` | Gherkin feature file | Covers Must Have items M-05 (normalisation), M-06 (persistence), M-07 (platform-agnostic schema) |
-| `specs/decisions/ADR-003.md` | ADR | Canonical schema design: field naming conventions, platform-agnostic field set, data types |
-| `planning/requirements_briefs/RB-003_canonical-schema.md` | Requirements Brief | Issued; status set to In Progress |
-| `log/session_3_handoff.md` | Handoff Note | Records today's decisions and the open question on disconnect behaviour |
+| `specs/features/password_reset.feature` | Gherkin feature file | Covers Must Have items M-05 (reset request), M-06 (reset confirmation), M-07 (session invalidation on reset) |
+| `specs/decisions/ADR-003.md` | ADR | Password reset token design: expiry, single-use enforcement, storage |
+| `planning/requirements_briefs/RB-003_password-reset.md` | Requirements Brief | Issued; status set to In Progress |
+| `log/session_3_handoff.md` | Handoff Note | Records today's decisions and the open question on session invalidation scope |
 
 ---
 
@@ -205,7 +207,7 @@ plan_for_tomorrow:
 **Course-correction signal triggered:** No
 
 **Capture signals:**
-- RB-003 surfaced an open question on disconnect behaviour (what happens to already-ingested invoices when a Xero organisation is disconnected). This was parked in MPL-002 during Day 2 but has not been resolved by the human team. It must be resolved before the normalisation scenarios can be finalised. Capture signal: this item is now blocking M-05 scenario sign-off.
+- RB-003 surfaced an open question on session invalidation scope (whether a password reset should log the user out on all devices, or only require re-authentication on the current one). This was parked in MPL-002 during Day 2 but has not been resolved by the human team. It must be resolved before the password-reset scenarios can be finalised. Capture signal: this item is now blocking M-05 scenario sign-off.
 
 ---
 
@@ -224,13 +226,13 @@ Ran today: Yes (applied to RB-003 artefacts at end of cold phase)
 
 | Check | Outcome | Notes |
 | :--- | :--- | :--- |
-| Blind spot check | finding | The RB-003 scenarios do not cover the behaviour when a canonical schema field value exceeds the expected maximum length. Added scenario: `normalisation.feature:oversized-field-value-truncated-or-rejected`. |
+| Blind spot check | finding | The RB-003 scenarios do not cover the behaviour when a reset link is used twice. Added scenario: `password_reset.feature:reused-reset-token-rejected`. |
 | Gap analysis | passed | All field definitions in the data dictionary specify type, format, and constraints. |
-| Completeness and integrity check | passed | All scenario `Given` clauses reference entities defined in the data dictionary. `organisation_id` field matches RB-001 definition. |
-| Conflict check | passed | No conflicts identified between normalisation requirements and OAuth requirements. |
-| Dependency ordering check | passed | Normalisation depends on invoice retrieval (M-04); dependency correctly expressed in scenario preconditions. |
+| Completeness and integrity check | passed | All scenario `Given` clauses reference entities defined in the data dictionary. `user_id` field matches RB-001 definition. |
+| Conflict check | passed | No conflicts identified between password-reset requirements and session requirements. |
+| Dependency ordering check | passed | Password reset depends on the session model (M-01); dependency correctly expressed in scenario preconditions. |
 | Feasibility check | passed | No infeasible requirements identified. |
-| Testability check | finding | Scenario `normalisation.feature:invoice-persisted-to-postgres` used the qualifier "persisted successfully" without a measurable criterion. Rewritten to: "the `invoices` table contains exactly one record with `invoice_id` matching the Xero invoice ID". |
+| Testability check | finding | Scenario `password_reset.feature:token-expires` used the qualifier "expires after a short time" without a measurable criterion. Rewritten to: "the reset token is rejected exactly 3600 seconds after issuance". |
 | Minimal set check | passed | No redundant scenarios identified. |
 
 ---
@@ -239,14 +241,14 @@ Ran today: Yes (applied to RB-003 artefacts at end of cold phase)
 
 | Question | Urgency |
 | :--- | :--- |
-| When a Xero organisation is disconnected, should already-ingested invoices for that organisation be retained in the canonical schema or deleted? (MPL-002 — unresolved) | blocking |
+| Should a password reset invalidate sessions on all devices, or only require re-authentication on the current one? (MPL-002 — unresolved) | blocking |
 
 ---
 
 ## Plan for Tomorrow
 
-- Human team to resolve the disconnect behaviour question (MPL-002) in the warm session
-- Close RB-003 once disconnect question is resolved and the oversized-field scenario is confirmed
+- Human team to resolve the session-invalidation-scope question (MPL-002) in the warm session
+- Close RB-003 once the question is resolved and the reused-token scenario is confirmed
 - Produce the Requirements Map (traceability matrix) across RB-001, RB-002, RB-003
 - Begin producing the Three-Document Handoff Package (pending Requirements Map completion)
 ```

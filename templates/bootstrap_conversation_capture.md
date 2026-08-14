@@ -191,6 +191,8 @@ next_session_proposed: string | null  # proposed topic or date for the next sess
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
 # Bootstrap Conversation Capture — BS-001
 
@@ -203,10 +205,9 @@ next_session_proposed: string | null  # proposed topic or date for the next sess
 
 | Name | Role |
 | :--- | :--- |
-| Tom | Programme operator |
-| Dil | Founder |
-| Paul | Technical lead |
-| Yani | Developer |
+| Sam | Programme operator |
+| Maria | Founder |
+| Priya | Developer |
 
 ---
 
@@ -217,14 +218,14 @@ next_session_proposed: string | null  # proposed topic or date for the next sess
 **Discussed:** Yes
 
 **Key points:**
-- The Programme's long-term direction is a robust, accurate, and reliable graph of local business obligations on a real-time basis
-- The graph should enable clearing (multilateral offset of invoices) and analytical queries (payment behaviour, business network visualisation)
+- The Programme's long-term direction is a personal task tracker that respects the working rhythm of a small-team founder
+- The product should feel like a tool reached for first thing in the morning and last thing at night, instead of a notes app
 - The team is confident this is the right direction; the remaining question is sequencing — what to build first
 
 **Notable quotes:**
-> "I'm seeing this very strongly as almost like two services. There's the 'build the graph from ingested data' service, which is almost headless. And then there's the front end that asks questions of the graph." — Dil
+> "I keep coming back to: nobody needs another project-management tool. What they need is something that gets out of the way." — Maria
 
-> "There, is our asset. And it doesn't degrade over time, it doesn't have bitrot, it doesn't have dependencies." — Dil (on requirements as the durable asset)
+> "The requirements document is the durable asset here, not the codebase. It doesn't degrade over time, it doesn't have bitrot." — Maria (on requirements as the durable asset)
 
 ---
 
@@ -233,12 +234,12 @@ next_session_proposed: string | null  # proposed topic or date for the next sess
 **Discussed:** Yes
 
 **Key points:**
-- The Programme's first phase focuses on the Insight Membership product: invoice ingestion, graph construction, and member-facing payment timing insights
-- Geographic visualisation and entity enrichment are explicitly out of scope for Phase 1
-- QuickBooks connector is deferred; Xero is the only data source for Phase 1
+- The Programme's first phase focuses on the core loop: account management, task CRUD, and a lightweight weekly review
+- Team/collaboration features are explicitly out of scope for Phase 1 — this is a personal tool first
+- Calendar sync is deferred to a later Module Build; Google Calendar will be the only provider at first
 
 **Notable quotes:**
-> "I'm pretty sure that if we start at the ingestion point and lock in each module sequentially, we will massively mitigate the risk of scope creep and churn." — Tom
+> "If we lock in each module sequentially, we massively cut the risk of scope creep and churn." — Sam
 
 ---
 
@@ -248,11 +249,11 @@ next_session_proposed: string | null  # proposed topic or date for the next sess
 
 **Key points:**
 - NFRs must be specified before functional requirements — they condition architectural choices
-- Data ingestion is the first module because without it nothing else can be built
-- Auth is a critical-path decision but the approach (build vs borrow; cross-ecosystem vs per-module) is unresolved
+- Account management is the first module because nothing else can be exposed to a real user without it
+- Auth is a critical-path decision but the approach (build vs borrow; which provider) is unresolved
 
 **Notable quotes:**
-> "Do you build an auth system that's going to work across one's ecosystem, or do you build it project by project?" — Dil
+> "Do we build session handling ourselves, or lean on something like Auth.js from day one?" — Maria
 
 ---
 
@@ -261,8 +262,8 @@ next_session_proposed: string | null  # proposed topic or date for the next sess
 **Discussed:** Yes
 
 **Key points:**
-- The Programme is long-term (years, not months)
-- Individual Module Builds are expected to be 3–7 days each
+- The Programme is long-term (months, not weeks)
+- Individual Module Builds are expected to be 5–7 days each
 - The team wants to commit to a start-build date by the end of the April 28th session
 
 ---
@@ -272,9 +273,9 @@ next_session_proposed: string | null  # proposed topic or date for the next sess
 **Discussed:** Yes
 
 **Key points:**
-- Tom and Dil handle requirements and coaching sessions
-- Paul and Yani handle build sessions (with one of Tom/Dil present)
-- Yani has demonstrated working Xero OAuth integration using Codex — this de-risks the first Module Build
+- Sam and Maria handle requirements and coaching sessions
+- Priya handles build sessions (with Sam present)
+- Priya has demonstrated working Auth.js integration in a prior project — this de-risks the first Module Build
 
 ---
 
@@ -283,9 +284,9 @@ next_session_proposed: string | null  # proposed topic or date for the next sess
 **Discussed:** Yes
 
 **Key points:**
-- Build sessions: one person from requirements side (Tom or Dil) + one from development side (Paul or Yani)
-- Paul and Yani to receive a written summary of the coaching process rather than attending all requirements sessions
-- Weekly dependency monitoring check (minimum); dedicated mailbox for Xero/QuickBooks API change announcements
+- Build sessions: Maria or Sam on the requirements side, Priya on development
+- Priya to receive a written summary of the coaching process rather than attending every requirements session
+- Weekly dependency monitoring check (minimum); dedicated mailbox for Auth.js and Resend release announcements
 
 ---
 
@@ -295,17 +296,17 @@ next_session_proposed: string | null  # proposed topic or date for the next sess
 
 | Description | Classification |
 | :--- | :--- |
-| Xero invoice ingestion via OAuth and webhooks | M |
-| Platform-agnostic canonical invoice schema | M |
-| Obligation graph construction in PostgreSQL | M |
-| Member-facing payment timing insights (basic) | M |
-| Multi-organisation Xero support | M |
-| Geographic entity enrichment | W |
-| QuickBooks connector | W |
-| Multilateral clearing engine | S |
+| Registration, login, and password reset | M |
+| Session handling via Auth.js | M |
+| Task CRUD | M |
+| Weekly review flow (basic) | M |
+| Multi-device session management | M |
+| Light project structure | S |
+| Calendar integration (Google Calendar) | S |
+| Team/collaboration features | W |
 
 **Notable quotes:**
-> "Your requirements almost as subroutines, or as functions. You could have libraries of requirements over time." — Dil
+> "Think of requirements almost as subroutines, or as functions. You build libraries of them over time." — Maria
 
 ---
 
@@ -314,8 +315,8 @@ next_session_proposed: string | null  # proposed topic or date for the next sess
 **Discussed:** Yes
 
 **Key points:**
-- Phase 1 deliverable: a working Insight Membership platform that shows payment timing data for connected Xero organisations
-- Success is measured by: member activation (Xero connected), data freshness (webhook-driven, near real-time), insight quality (payment patterns visible)
+- Phase 1 deliverable: a working Tasks app that a founder can use daily for account management, tasks, and weekly review
+- Success is measured by: daily active use by Maria herself, task completion rate, no fallback to a notes app
 
 ---
 
@@ -324,15 +325,15 @@ next_session_proposed: string | null  # proposed topic or date for the next sess
 **Discussed:** Partially
 
 **Named triggers:**
-- Xero changes its API or pricing in a way that makes ingestion unviable — pause and reassess before continuing
+- Auth.js or another core dependency has a breaking change that makes the chosen architecture unviable — pause and reassess before continuing
 - A Module Build produces no working artefact after two sprints — trigger course-correction signal and review
 
 ---
 
 ## Unresolved Questions
 
-- Auth strategy: build vs borrow; cross-ecosystem vs per-module (Paul to research options)
-- Xero pricing: financial services partner eligibility (Dil to investigate)
+- Auth strategy: build vs borrow; which session-handling library (Priya to research options)
+- Calendar provider sequencing: Google Calendar first, but when to add Outlook/iCloud (Maria to decide)
 - When should a Module Build be considered failed and abandoned?
 
 ---

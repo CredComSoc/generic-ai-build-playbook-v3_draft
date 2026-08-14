@@ -74,11 +74,13 @@ next_session:
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
 # Handoff Note — Session 4: Open Questions Resolution
 
 **Date:** 2026-05-17
-**Session:** Session 4 — Open Questions: Disconnect Behaviour and Schema Sign-Off
+**Session:** Session 4 — Open Questions: Session Invalidation Scope and Schema Sign-Off
 **T-shirt size:** S (20–30 min)
 **Status:** Complete
 
@@ -86,31 +88,31 @@ next_session:
 
 ## What Was Decided
 
-1. **Disconnect behaviour confirmed:** When a Xero organisation is disconnected by a user, already-ingested invoices for that organisation are retained in the canonical schema. The `xero_connections` record is marked with `status: disconnected`; invoice records are not deleted. This is a deliberate choice: the obligation graph depends on historical invoice data, and deleting it on disconnect would break continuity. The normalisation scenario for disconnect behaviour must express this as a positive assertion.
+1. **Session invalidation scope confirmed:** When a user resets their password, all of their sessions are invalidated on every device, not just the device the reset was requested from. The `sessions` table records are deleted for that `user_id`; the user must log in again everywhere. This is a deliberate choice: a password reset is often triggered by a suspected compromise, and leaving other devices logged in would defeat the purpose. The password-reset scenario for this behaviour must express it as a positive assertion.
 
-2. **Disconnect behaviour is a Must Have:** Tom confirmed that the retain-on-disconnect behaviour is not optional — it is required for the graph to function correctly. The Requirements Coaching Agent must add a scenario to `normalisation.feature` covering this case before RB-003 can be closed.
+2. **Log-out-everywhere-on-reset is a Must Have:** Maria confirmed that this behaviour is not optional — it is required for the reset flow to be trustworthy. The Requirements Coaching Agent must add a scenario to `password_reset.feature` covering this case before RB-003 can be closed.
 
-3. **ADR-003 canonical schema field set approved:** The seven-field canonical schema (invoice_id, organisation_id, creditor_entity_id, debtor_entity_id, total_amount_pence, invoice_date, status) was reviewed and approved by Dil and Tom. The field set is frozen for this Module Build; any extension requires a new Programme ADR.
+3. **ADR-003 password-reset token field set approved:** The five-field schema (`token_hash`, `user_id`, `created_at`, `expires_at`, `used_at`) was reviewed and approved by Maria and Sam. The field set is frozen for this Module Build; any extension requires a new Programme ADR.
 
 ---
 
 ## What Was Parked
 
-- **Xero API version stamping:** The question of whether to version-stamp canonical schema records with the Xero API version at time of ingestion was raised again (originally MPL-003). Parked at Programme level (PPL-002). Will be revisited during MB-02 (Obligation Graph Construction) scoping. No action in this Module Build.
+- **Reset-attempt rate limiting:** The question of whether to rate-limit password-reset requests per email address was raised again (originally MPL-003). Parked at Programme level (PPL-002). Will be revisited during MB-002 (Task CRUD) scoping, when the broader abuse-prevention posture is decided. No action in this Module Build.
 
 ---
 
 ## Implications Surfaced
 
-- Decision 1 (retain-on-disconnect) unblocks RB-003 close. The Requirements Coaching Agent must add one scenario and update ADR-003 with the retain-on-disconnect consequence. Once done, RB-003 can be marked Closed.
-- Decision 3 (canonical schema field set frozen) confirms that the Requirements Map cross-group integrity check can proceed — all three requirements groups are now consistent with the finalised schema.
-- The retain-on-disconnect behaviour implies that `organisation_id` in the invoice record must be a permanent identifier, not reused after disconnection. The Requirements Coaching Agent must confirm this is reflected in the data dictionary.
+- Decision 1 (log out everywhere on reset) unblocks RB-003 close. The Requirements Coaching Agent must add one scenario and update ADR-003 with the log-out-everywhere consequence. Once done, RB-003 can be marked Closed.
+- Decision 3 (token field set frozen) confirms that the Requirements Map cross-group integrity check can proceed — all three requirements groups are now consistent with the finalised schema.
+- The log-out-everywhere behaviour implies that the session-deletion query must be scoped by `user_id`, not by device or session token. The Requirements Coaching Agent must confirm this is reflected in the data dictionary.
 
 ---
 
 ## Next Session
 
-Session 5 as originally planned: **Requirements close and Three-Document Handoff Package production.** Complete the RB-003 scenario for retain-on-disconnect, run the Requirements Map cross-group integrity check, and begin producing the Three-Document Handoff Package. T-shirt size: M (40–60 min).
+Session 5 as originally planned: **Requirements close and Three-Document Handoff Package production.** Complete the RB-003 scenario for log-out-everywhere, run the Requirements Map cross-group integrity check, and begin producing the Three-Document Handoff Package. T-shirt size: M (40–60 min).
 ```
 
 ## Notes for the maintaining agent
