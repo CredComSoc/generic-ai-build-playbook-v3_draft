@@ -148,8 +148,10 @@ The following are explicitly excluded from this Module Build:
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
-# Scope Document — Insight Membership Data Pipeline
+# Scope Document — User Registration and Account Management
 
 **Version:** 1.0
 **Date:** 2026-05-14
@@ -159,35 +161,35 @@ The following are explicitly excluded from this Module Build:
 
 ## Unit of Work
 
-**Name:** Insight Membership Data Pipeline
+**Name:** User Registration and Account Management
 
-**Description:** Build a headless TypeScript backend service that authenticates with Xero via OAuth 2.0, retrieves invoice data for connected organisations, normalises it to a canonical internal schema, and persists it to PostgreSQL. The service is triggered by Xero webhooks and supports multiple Xero organisations per user account.
+**Description:** Build a Next.js module that registers new users, verifies their email, authenticates them via Auth.js, and lets them manage their account, including password reset and multi-device session handling. The module is deployed behind a feature flag ahead of any user-facing module that depends on it.
 
-**Scope Test:** "Does this requirement belong to the Xero ingestion and normalisation pipeline, as opposed to the graph construction layer, the member-facing front end, or a future data-source connector?"
+**Scope Test:** "Does this requirement belong to account creation and session management, as opposed to task management, weekly review, or a future collaboration feature?"
 
 ---
 
 ## In Scope
 
-- OAuth 2.0 authentication with Xero: connect, disconnect, and reconnect flows
-- Multi-organisation Xero account support (a user may connect multiple Xero organisations)
-- Webhook receiver for Xero invoice change events
-- Invoice retrieval and normalisation to the canonical internal schema
-- Persistence of normalised invoices to PostgreSQL
-- A platform-agnostic canonical invoice schema containing no Xero-specific fields
-- Vitest unit and integration test suite with greater than 80% line coverage
-- Railway staging deployment
+- Registration: email/password signup with email verification
+- Session authentication via Auth.js: login, logout, and session refresh
+- Multi-device session support (a user may be logged in on multiple devices)
+- Password reset with log-out-everywhere on reset
+- Persistence of accounts and sessions to PostgreSQL
+- A provider-agnostic session schema containing no third-party-OAuth-specific fields
+- Vitest and Playwright test suite with greater than 80% line coverage
+- Vercel staging deployment, behind a LaunchDarkly feature flag
 
 ---
 
 ## Out of Scope
 
-- Graph construction, traversal, or query — covered in a future Module Build
-- Member-facing front end or API endpoints beyond webhook receipt
-- QuickBooks connector — future Module Build; schema must accommodate it but the connector is not built here
-- Cron-based polling — only webhook-driven ingestion is in scope
-- Production Railway deployment — staging only for this Module Build
-- Geographic or entity enrichment — future Module Build
+- Task creation, editing, or querying — covered in a future Module Build
+- Weekly review or project-structure UI
+- Third-party OAuth login (Google, GitHub) — future Module Build; schema must accommodate it but the provider is not built here
+- Team/collaboration accounts — only single-user accounts are in scope
+- Production Vercel deployment — staging only for this Module Build
+- Native mobile client — future Module Build
 
 ---
 
@@ -197,35 +199,35 @@ The following are explicitly excluded from this Module Build:
 
 | ID | Description |
 | :--- | :--- |
-| M-01 | OAuth 2.0 connection to Xero: connect, disconnect, and reconnect flows |
-| M-02 | Multi-organisation support: a single user account may be associated with multiple Xero organisations |
-| M-03 | Webhook receiver: accept and verify Xero webhook payloads |
-| M-04 | Invoice retrieval: fetch invoice details for the organisation indicated by the webhook event |
-| M-05 | Normalisation: map Xero invoice fields to the canonical internal schema |
-| M-06 | Persistence: save normalised invoices to PostgreSQL without duplicates |
-| M-07 | Canonical schema is platform-agnostic: no Xero-specific field names in the persisted schema |
-| M-08 | Vitest test suite covering all Must Have scenarios; line coverage greater than 80% |
+| M-01 | Session authentication: login, logout, and session-refresh flows |
+| M-02 | Multi-device support: a single user account may have multiple active sessions |
+| M-03 | Registration: accept and verify new account signups |
+| M-04 | Email verification: send and confirm a verification link for the account indicated by registration |
+| M-05 | Password reset: request and confirm a reset token, invalidating sessions everywhere |
+| M-06 | Persistence: save account and session records to PostgreSQL without duplicates |
+| M-07 | Session schema is provider-agnostic: no third-party-OAuth-specific field names in the persisted schema |
+| M-08 | Vitest and Playwright test suite covering all Must Have scenarios; line coverage greater than 80% |
 
 ### Should Have (S)
 
 | ID | Description |
 | :--- | :--- |
-| S-01 | Structured logging for all significant pipeline events |
-| S-02 | Idempotent ingestion: re-processing the same webhook event produces no duplicate records |
+| S-01 | Structured logging for all significant auth events |
+| S-02 | Idempotent registration: re-submitting the same signup produces no duplicate records |
 
 ### Could Have (C)
 
 | ID | Description |
 | :--- | :--- |
-| C-01 | Configurable retry logic for failed Xero API calls with exponential backoff |
+| C-01 | Reset-attempt rate limiting per email address |
 
 ### Won't Have (W)
 
 | ID | Description |
 | :--- | :--- |
-| W-01 | Graph construction or query capability |
-| W-02 | Member-facing UI or API endpoints beyond webhook receipt |
-| W-03 | QuickBooks connector |
+| W-01 | Task management or query capability |
+| W-02 | Weekly-review or project-structure UI |
+| W-03 | Third-party OAuth login providers |
 | W-04 | Production deployment |
 
 ---
@@ -234,9 +236,9 @@ The following are explicitly excluded from this Module Build:
 
 | Term | Definition |
 | :--- | :--- |
-| **Entity** | A business or individual appearing as creditor or debtor in the invoice dataset. "Business" must not appear in any artefact. |
-| **Canonical schema** | The internal invoice data format agnostic to the source accounting system. Defined in the data dictionary. |
-| **Organisation** | A Xero account connected by a user. One user may have multiple organisations. |
+| **Task** | A single trackable unit of work owned by one user. "Item" must not appear in any artefact. |
+| **Canonical schema** | The internal session data format agnostic to any future third-party auth provider. Defined in the data dictionary. |
+| **Session** | An authenticated device connection. One user may have multiple sessions. |
 
 ---
 
@@ -244,7 +246,7 @@ The following are explicitly excluded from this Module Build:
 
 | Version | Date | Signed Off By | Notes |
 | :--- | :--- | :--- | :--- |
-| 1.0 | 2026-05-14 | Dil, Tom | Initial sign-off |
+| 1.0 | 2026-05-14 | Maria, Sam | Initial sign-off |
 ```
 
 ## Notes for the maintaining agent

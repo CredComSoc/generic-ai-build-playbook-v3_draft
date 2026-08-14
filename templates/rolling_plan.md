@@ -82,12 +82,14 @@ sessions_log:
 
 ## Example
 
+*This example continues the Tasks Programme worked example used throughout this repository (see `examples/tasks_app_walkthrough/` and `templates/working_brief.md`).*
+
 ```markdown
-# Rolling Plan — Insight Membership Data Pipeline
+# Rolling Plan — User Registration and Account Management
 
 **Last updated:** 2026-05-16
 **Updated by:** Module Build Coach
-**Day:** 3 of estimated 5
+**Day:** 3 of estimated 6
 **Forecast completion:** 2026-05-21
 
 ---
@@ -96,18 +98,18 @@ sessions_log:
 
 | ID | Description | Category | MoSCoW | Size | Status | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| RP-01 | Requirements: Xero OAuth connection behaviours (RB-001) | requirements | M | M | complete | Closed 2026-05-15; ADR-001 produced |
-| RP-02 | Requirements: Webhook receipt and invoice retrieval (RB-002) | requirements | M | M | complete | Closed 2026-05-16; ADR-002 produced |
-| RP-03 | Requirements: Canonical schema normalisation (RB-003) | requirements | M | S | in-progress | Session running; expected close 2026-05-17 |
+| RP-01 | Requirements: session authentication behaviours (RB-001) | requirements | M | M | complete | Closed 2026-05-15; ADR-001 produced |
+| RP-02 | Requirements: registration and email verification (RB-002) | requirements | M | M | complete | Closed 2026-05-16; ADR-002 produced |
+| RP-03 | Requirements: password reset behaviours (RB-003) | requirements | M | S | in-progress | Session running; expected close 2026-05-17 |
 | RP-04 | Three-Document Handoff Package production | infrastructure | M | S | not-started | Depends on RP-03 |
 | RP-05 | Coding Agent ticket decomposition review | review | M | XS | not-started | Depends on RP-04 |
-| RP-06 | Build: OAuth connect and token management (IMDP-01, IMDP-02) | build | M | L | not-started | |
-| RP-07 | Build: Webhook receiver and invoice retrieval (IMDP-03, IMDP-04) | build | M | M | not-started | |
-| RP-08 | Build: Canonical schema normalisation and persistence (IMDP-05) | build | M | M | not-started | |
+| RP-06 | Build: session storage and login/logout (TASKS-01, TASKS-02) | build | M | L | not-started | |
+| RP-07 | Build: registration and verification email (TASKS-03, TASKS-04) | build | M | M | not-started | |
+| RP-08 | Build: password reset and log-out-everywhere (TASKS-05) | build | M | M | not-started | |
 | RP-09 | Post-build code review | review | M | S | not-started | |
 | RP-10 | Structured logging (S-01) | build | S | S | not-started | Will begin after all M complete |
-| RP-11 | Idempotent ingestion (S-02) | build | S | S | not-started | |
-| RP-12 | Configurable retry logic (C-01) | build | C | M | not-started | Only if time permits after M and S complete |
+| RP-11 | Idempotent registration (S-02) | build | S | S | not-started | |
+| RP-12 | Reset-attempt rate limiting (C-01) | build | C | M | not-started | Only if time permits after M and S complete |
 
 ---
 
@@ -125,11 +127,11 @@ sessions_log:
 | Day | Type | Charter | Outcome |
 | :--- | :--- | :--- | :--- |
 | 1 | warm | Preflight confirmation and Session 1: RB-001 brief production | Preflight complete; RB-001 issued to Requirements Coaching Agent |
-| 1 | cold | Requirements session: Xero OAuth connection behaviours | RB-001 artefacts produced; ADR-001 drafted; Module Build Coach sufficiency check pending |
+| 1 | cold | Requirements session: session authentication behaviours | RB-001 artefacts produced; ADR-001 drafted; Module Build Coach sufficiency check pending |
 | 2 | warm | Sufficiency check for RB-001; issue RB-002 | RB-001 closed; RB-002 issued |
-| 2 | cold | Requirements session: webhook receipt and invoice retrieval | RB-002 artefacts produced; ADR-002 drafted |
+| 2 | cold | Requirements session: registration and email verification | RB-002 artefacts produced; ADR-002 drafted |
 | 3 | warm | Sufficiency check for RB-002; issue RB-003 | RB-002 closed; RB-003 issued; ADR-002 confirmed |
-| 3 | cold | Requirements session: canonical schema normalisation | In progress |
+| 3 | cold | Requirements session: password reset behaviours | In progress |
 ```
 
 ## Notes for the maintaining agent
